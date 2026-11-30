@@ -1,0 +1,355 @@
+/**
+ * 姓名：【吕墨涵】 | 学号：【24005240119】
+ * 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：全站公共样式（变量、重置、版式、按钮、表单、提示框）
+ */
+
+:root {
+  --lvmohan-bg: #060a14;
+  --lvmohan-bg-2: #0b1120;
+  --lvmohan-panel: rgba(18, 27, 47, 0.68);
+  --lvmohan-panel-solid: #111a2d;
+  --lvmohan-border: rgba(120, 170, 255, 0.18);
+  --lvmohan-text: #e9eefc;
+  --lvmohan-text-dim: #93a4c4;
+  --lvmohan-accent: #4ea8ff;
+  --lvmohan-accent-2: #8b7bff;
+  --lvmohan-ok: #33d69f;
+  --lvmohan-err: #ff6b81;
+  --lvmohan-radius: 16px;
+  --lvmohan-shadow: 0 18px 48px rgba(4, 10, 26, 0.55);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  background-color: var(--lvmohan-bg);
+  background-image:
+    radial-gradient(900px 520px at 12% -6%, rgba(78, 168, 255, 0.18), transparent 62%),
+    radial-gradient(820px 480px at 88% 4%, rgba(139, 123, 255, 0.16), transparent 60%),
+    radial-gradient(760px 520px at 50% 108%, rgba(51, 214, 159, 0.1), transparent 62%),
+    linear-gradient(160deg, var(--lvmohan-bg), var(--lvmohan-bg-2));
+  color: var(--lvmohan-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 背景画布 */
+.lvmohan_canvas_bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lvmohan_page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 48px 24px 40px;
+}
+
+.lvmohan_container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* 顶部信息 */
+.lvmohan_header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: lvmohan_fade_up 0.7s ease both;
+}
+
+.lvmohan_badge {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--lvmohan-accent);
+  background: rgba(78, 168, 255, 0.1);
+  border: 1px solid rgba(78, 168, 255, 0.32);
+  border-radius: 999px;
+}
+
+.lvmohan_title {
+  font-size: clamp(30px, 5vw, 50px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  background: linear-gradient(100deg, #ffffff 8%, var(--lvmohan-accent) 52%, var(--lvmohan-accent-2) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lvmohan_subtitle {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--lvmohan-text-dim);
+}
+
+/* 信息卡片 */
+.lvmohan_info_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.lvmohan_info_item {
+  padding: 18px 22px;
+  background: var(--lvmohan-panel);
+  border: 1px solid var(--lvmohan-border);
+  border-radius: var(--lvmohan-radius);
+  backdrop-filter: blur(12px);
+  animation: lvmohan_fade_up 0.7s ease both;
+}
+
+.lvmohan_info_label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--lvmohan-text-dim);
+  margin-bottom: 6px;
+}
+
+.lvmohan_info_value {
+  font-size: 18px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+/* 通用面板 */
+.lvmohan_panel {
+  padding: 30px;
+  background: var(--lvmohan-panel);
+  border: 1px solid var(--lvmohan-border);
+  border-radius: 20px;
+  box-shadow: var(--lvmohan-shadow);
+  backdrop-filter: blur(14px);
+  animation: lvmohan_fade_up 0.7s ease both;
+}
+
+.lvmohan_section_title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.lvmohan_section_title::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--lvmohan-accent), var(--lvmohan-accent-2));
+}
+
+/* 按钮 */
+.lvmohan_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #05101f;
+  background: linear-gradient(100deg, var(--lvmohan-accent), var(--lvmohan-accent-2));
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.lvmohan_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(78, 168, 255, 0.32);
+}
+
+.lvmohan_btn:active {
+  transform: translateY(0);
+}
+
+.lvmohan_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.lvmohan_btn_ghost {
+  color: var(--lvmohan-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--lvmohan-border);
+}
+
+/* 表单 */
+.lvmohan_form_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.lvmohan_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lvmohan_field_label {
+  font-size: 13px;
+  color: var(--lvmohan-text-dim);
+}
+
+.lvmohan_input {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--lvmohan-text);
+  background: rgba(6, 12, 24, 0.72);
+  border: 1px solid var(--lvmohan-border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lvmohan_input::placeholder {
+  color: rgba(147, 164, 196, 0.62);
+}
+
+.lvmohan_input:focus {
+  border-color: rgba(78, 168, 255, 0.72);
+  box-shadow: 0 0 0 3px rgba(78, 168, 255, 0.16);
+}
+
+.lvmohan_form_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* 结果提示 */
+.lvmohan_result {
+  display: none;
+  margin-top: 22px;
+  padding: 16px 18px;
+  font-size: 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  white-space: pre-wrap;
+}
+
+.lvmohan_result_show {
+  display: block;
+}
+
+.lvmohan_result_ok {
+  color: #b7f7e2;
+  background: rgba(51, 214, 159, 0.1);
+  border-color: rgba(51, 214, 159, 0.42);
+}
+
+.lvmohan_result_err {
+  color: #ffc9d1;
+  background: rgba(255, 107, 129, 0.1);
+  border-color: rgba(255, 107, 129, 0.42);
+}
+
+/* JSON 输出 */
+.lvmohan_code_block {
+  display: none;
+  margin-top: 16px;
+  padding: 16px 18px;
+  max-height: 260px;
+  overflow: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #a9c4e8;
+  background: rgba(4, 9, 20, 0.82);
+  border: 1px solid var(--lvmohan-border);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.lvmohan_code_block_show {
+  display: block;
+}
+
+/* 页脚 */
+.lvmohan_footer {
+  margin-top: 44px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--lvmohan-text-dim);
+}
+
+.lvmohan_footer_sep {
+  margin: 0 8px;
+  opacity: 0.5;
+}
+
+/* 返回导航 */
+.lvmohan_back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--lvmohan-text-dim);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.lvmohan_back:hover {
+  color: var(--lvmohan-accent);
+  transform: translateX(-3px);
+}
+
+@keyframes lvmohan_fade_up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .lvmohan_page {
+    padding: 32px 16px 28px;
+  }
+
+  .lvmohan_panel {
+    padding: 22px 18px;
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  说明：项目首页，展示项目信息并提供所有已完成页面的导航入口
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24005240119-吕墨涵 | 项目首页</title>
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_index.css" />
+</head>
+
+<body>
+  <canvas id="lvmohan_bg_canvas" class="lvmohan_canvas_bg"></canvas>
+
+  <div class="lvmohan_page">
+    <div class="lvmohan_container">
+
+      <header class="lvmohan_header">
+        <span class="lvmohan_badge">VIBE CODING 全栈项目</span>
+        <h1 class="lvmohan_title">24005240119-吕墨涵</h1>
+        <p class="lvmohan_subtitle">原生前端 · Express 后端 · MySQL 数据库</p>
+      </header>
+
+      <section class="lvmohan_info_grid">
+        <div class="lvmohan_info_item">
+          <span class="lvmohan_info_label">姓名</span>
+          <span class="lvmohan_info_value">吕墨涵</span>
+        </div>
+        <div class="lvmohan_info_item">
+          <span class="lvmohan_info_label">学号</span>
+          <span class="lvmohan_info_value">24005240119</span>
+        </div>
+        <div class="lvmohan_info_item">
+          <span class="lvmohan_info_label">项目名称</span>
+          <span class="lvmohan_info_value">24005240119-吕墨涵</span>
+        </div>
+        <div class="lvmohan_info_item">
+          <span class="lvmohan_info_label">项目类别</span>
+          <span class="lvmohan_info_value">自选</span>
+        </div>
+      </section>
+
+      <section class="lvmohan_panel">
+        <h2 class="lvmohan_section_title">页面导航</h2>
+
+        <div class="lvmohan_nav_grid" id="lvmohan_nav_grid">
+          <!-- 首页 -->
+          <a class="lvmohan_nav_card" href="index.html">
+            <span class="lvmohan_nav_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 10v10h14V10"></path>
+                <path d="M9.5 20v-6h5v6"></path>
+              </svg>
+            </span>
+            <span class="lvmohan_nav_name">首页</span>
+            <span class="lvmohan_nav_desc">项目信息总览与全部页面导航入口，含 Canvas 粒子背景动画。</span>
+            <span class="lvmohan_nav_footer">
+              <span class="lvmohan_nav_path">index.html</span>
+              <span class="lvmohan_nav_tag">当前页</span>
+            </span>
+          </a>
+
+          <!-- 数据库连接测试 -->
+          <a class="lvmohan_nav_card" href="database.html">
+            <span class="lvmohan_nav_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <ellipse cx="12" cy="5.5" rx="7.5" ry="3"></ellipse>
+                <path d="M4.5 5.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"></path>
+                <path d="M4.5 11.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"></path>
+              </svg>
+            </span>
+            <span class="lvmohan_nav_name">数据库连接测试</span>
+            <span class="lvmohan_nav_desc">输入 MySQL 用户名与密码发起连接测试，成功与失败均有明确提示。</span>
+            <span class="lvmohan_nav_footer">
+              <span class="lvmohan_nav_path">database.html</span>
+              <span class="lvmohan_nav_tag">可用</span>
+            </span>
+          </a>
+        </div>
+
+        <p class="lvmohan_canvas_hint">新增页面后会自动出现在上方导航中（文件名含 detail 的页面除外）</p>
+      </section>
+
+      <footer class="lvmohan_footer">
+        <span>吕墨涵</span>
+        <span class="lvmohan_footer_sep">|</span>
+        <span>24005240119</span>
+        <span class="lvmohan_footer_sep">|</span>
+        <span>24005240119-吕墨涵</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="js/lvmohan_canvas_bg.js"></script>
+  <script src="js/lvmohan_index.js"></script>
+</body>
+
+</html>
