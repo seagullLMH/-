@@ -87,3 +87,167 @@ GET http://localhost:9119/api/lvmohan/database/config
 ```
 
 - 修改时间：2026-11-30 14:20
+
+---
+
+## 3. 公共内容接口（2026-11-30 15:10）
+
+> 说明：以下接口均为 `GET`，无需登录；分页参数统一为 `lvmohan_page`（默认 1）、`lvmohan_page_size`（默认 10，最大 50）。
+> 响应统一为 `{ "code": 0, "msg": "...", "data": {...} }`。
+
+| 接口路径 | 方法 | 请求参数（含示例） | 响应 data 主要内容 |
+| --- | --- | --- | --- |
+| `/api/lvmohan/banners` | GET | 无 | `lvmohan_list`：轮播图数组（id/标题/图片/跳转/排序） |
+| `/api/lvmohan/songs` | GET | `?lvmohan_page=1&lvmohan_page_size=10&lvmohan_category=流行&lvmohan_keyword=夜&lvmohan_sort=hot` | 分页歌曲列表，含歌手名、专辑名、播放量 |
+| `/api/lvmohan/songs/hot` | GET | `?lvmohan_limit=6` | 热门歌曲列表 |
+| `/api/lvmohan/songs/categories` | GET | 无 | 歌曲分类及数量 |
+| `/api/lvmohan/songs/search` | GET | `?lvmohan_keyword=晚风` | 歌曲搜索结果（最多 30 条） |
+| `/api/lvmohan/songs/:lvmohan_id` | GET | 路径参数：`/api/lvmohan/songs/3`；可选携带用户 token 以返回点赞状态 | 歌曲详情（歌词、时长、评论数、`lvmohan_is_liked`） |
+| `/api/lvmohan/playlists` | GET | `?lvmohan_page=1&lvmohan_page_size=10&lvmohan_tag=治愈&lvmohan_keyword=晚安&lvmohan_recommend=1` | 歌单列表（含曲目数、创建者昵称） |
+| `/api/lvmohan/playlists/tags` | GET | 无 | 歌单标签聚合 |
+| `/api/lvmohan/playlists/:lvmohan_id` | GET | 路径参数：`/api/lvmohan/playlists/1` | 歌单详情 + `lvmohan_songs` 曲目数组 |
+| `/api/lvmohan/artists` | GET | 无 | 歌手列表（按粉丝数排序） |
+| `/api/lvmohan/artists/:lvmohan_id` | GET | 路径参数：`/api/lvmohan/artists/1` | 歌手详情 + 热门作品 + 专辑 |
+| `/api/lvmohan/search` | GET | `?lvmohan_keyword=夜` | 聚合搜索：`lvmohan_songs` / `lvmohan_playlists` / `lvmohan_artists` |
+| `/api/lvmohan/comments` | GET | `?lvmohan_song_id=1` | 指定歌曲的评论列表（含用户昵称头像） |
+
+**请求示例**
+
+```http
+GET http://localhost:9119/api/lvmohan/songs?lvmohan_page=1&lvmohan_page_size=3
+```
+
+**响应示例（歌曲列表）**
+
+```json
+{
+  "code": 0,
+  "msg": "获取歌曲列表成功",
+  "data": {
+    "lvmohan_list": [
+      {
+        "lvmohan_id": 5,
+        "lvmohan_name": "山海邮局",
+        "lvmohan_artist_name": "苏念",
+        "lvmohan_album_name": "山海邮局",
+        "lvmohan_cover": "/images/covers/lvmohan_cover_05.jpg",
+        "lvmohan_audio_url": "/audio/lvmohan_song_05.wav",
+        "lvmohan_duration": 279,
+        "lvmohan_category": "流行",
+        "lvmohan_play_count": 1874200,
+        "lvmohan_like_count": 42600
+      }
+    ],
+    "lvmohan_total": 16,
+    "lvmohan_page": 1,
+    "lvmohan_page_size": 3,
+    "lvmohan_total_page": 6
+  }
+}
+```
+
+- 修改时间：2026-11-30 15:10
+
+---
+
+## 4. 用户鉴权与个人中心接口（2026-11-30 15:10）
+
+| 接口路径 | 方法 | 请求参数（含示例） | 响应 data 主要内容 |
+| --- | --- | --- | --- |
+| `/api/lvmohan/auth/register` | POST | `{ "lvmohan_username": "lvmohan2", "lvmohan_password": "123456", "lvmohan_nickname": "小吕" }` | `lvmohan_token` + `lvmohan_user` |
+| `/api/lvmohan/auth/login` | POST | `{ "lvmohan_username": "lvmohan", "lvmohan_password": "123456" }` | `lvmohan_token` + `lvmohan_user` |
+| `/api/lvmohan/auth/profile` | GET | Header：`Authorization: Bearer <token>` | 用户资料 + 点赞数 + 收藏数 |
+| `/api/lvmohan/auth/profile` | PUT | Header + `{ "lvmohan_nickname": "吕墨涵", "lvmohan_signature": "听歌写代码" }` | 修改结果 |
+| `/api/lvmohan/comments` | POST | Header + `{ "lvmohan_song_id": 1, "lvmohan_content": "这首歌真好听" }` | 新评论对象 |
+| `/api/lvmohan/actions/toggle` | POST | Header + `{ "lvmohan_target_type": "song", "lvmohan_target_id": 3, "lvmohan_action_type": "like" }` | `lvmohan_active`（当前是否已点赞/收藏） |
+| `/api/lvmohan/actions/my` | GET | Header + `?lvmohan_target_type=song&lvmohan_action_type=like` | 我的点赞歌曲 / 收藏歌单 |
+| `/api/lvmohan/actions/history` | POST | Header + `{ "lvmohan_song_id": 5 }` | 记录播放历史并累加播放量 |
+| `/api/lvmohan/actions/history` | GET | Header | 我的播放历史（去重，最多 50 条） |
+| `/api/lvmohan/actions/history` | DELETE | Header | 清空播放历史 |
+
+**请求示例（登录）**
+
+```json
+{ "lvmohan_username": "lvmohan", "lvmohan_password": "123456" }
+```
+
+**响应示例（登录成功）**
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "lvmohan_token": "eyJhbGciOiJIUzI1NiIs...",
+    "lvmohan_user": {
+      "lvmohan_id": 1,
+      "lvmohan_username": "lvmohan",
+      "lvmohan_nickname": "吕墨涵",
+      "lvmohan_avatar": "/images/avatars/lvmohan_avatar_01.jpg"
+    }
+  }
+}
+```
+
+- 修改时间：2026-11-30 15:10
+
+---
+
+## 5. 后台管理接口（2026-11-30 15:10）
+
+> 除 `/login`、`/register` 外，全部需要请求头 `Authorization: Bearer <管理员 token>`；
+> 未登录或 token 失效统一返回 HTTP 401：`{ "code": 401, "msg": "管理员未登录或登录已过期", "data": null }`。
+
+| 接口路径 | 方法 | 请求参数（含示例） | 响应 data 主要内容 |
+| --- | --- | --- | --- |
+| `/api/lvmohan/admin/login` | POST | `{ "lvmohan_username": "lvmohan_admin", "lvmohan_password": "123456" }` | `lvmohan_token` + `lvmohan_admin` |
+| `/api/lvmohan/admin/register` | POST | `{ "lvmohan_username": "admin2", "lvmohan_password": "123456", "lvmohan_nickname": "运营二号" }` | `lvmohan_token` + `lvmohan_admin` |
+| `/api/lvmohan/admin/profile` | GET | Header | 当前管理员信息 |
+| `/api/lvmohan/admin/stats` | GET | Header | 仪表盘：`lvmohan_summary` 统计卡片、`lvmohan_trend` 近 7 日播放、`lvmohan_category` 分类分布、`lvmohan_top_songs` Top10、`lvmohan_latest_comments` |
+| `/api/lvmohan/admin/songs` | GET | Header + `?lvmohan_page=1&lvmohan_page_size=10&lvmohan_keyword=夜` | 歌曲分页列表（含歌手、专辑名） |
+| `/api/lvmohan/admin/songs/:lvmohan_id` | GET | Header | 歌曲详情 |
+| `/api/lvmohan/admin/songs` | POST | Header + `{ "lvmohan_name": "新歌", "lvmohan_artist_id": 1, "lvmohan_album_id": 1, "lvmohan_cover": "/images/covers/lvmohan_cover_01.jpg", "lvmohan_audio_url": "/audio/lvmohan_song_01.wav", "lvmohan_duration": 200, "lvmohan_lyric": "歌词", "lvmohan_category": "流行" }` | `lvmohan_id` |
+| `/api/lvmohan/admin/songs/:lvmohan_id` | PUT | Header + 需要修改的字段 | 修改结果 |
+| `/api/lvmohan/admin/songs/:lvmohan_id` | DELETE | Header | 删除结果 |
+| `/api/lvmohan/admin/playlists` | GET | Header + `?lvmohan_page=1&lvmohan_keyword=治愈` | 歌单分页列表（含曲目数、创建者） |
+| `/api/lvmohan/admin/playlists/:lvmohan_id` | GET | Header | 歌单详情 + 曲目列表 |
+| `/api/lvmohan/admin/playlists` | POST | Header + `{ "lvmohan_name": "新歌单", "lvmohan_cover": "/images/covers/lvmohan_pl_01.jpg", "lvmohan_tags": "流行", "lvmohan_desc": "简介", "lvmohan_user_id": 1, "lvmohan_is_recommend": 1 }` | `lvmohan_id` |
+| `/api/lvmohan/admin/playlists/:lvmohan_id` | PUT | Header + 需要修改的字段 | 修改结果 |
+| `/api/lvmohan/admin/playlists/:lvmohan_id` | DELETE | Header | 删除结果 |
+| `/api/lvmohan/admin/playlists/:lvmohan_id/songs` | PUT | Header + `{ "lvmohan_song_ids": [1, 3, 5] }` | 曲目已保存 |
+| `/api/lvmohan/admin/users` | GET | Header + `?lvmohan_page=1&lvmohan_keyword=吕` | 用户分页列表（不含密码） |
+| `/api/lvmohan/admin/users/:lvmohan_id` | GET | Header | 用户详情 |
+| `/api/lvmohan/admin/users` | POST | Header + `{ "lvmohan_username": "user9", "lvmohan_nickname": "新用户", "lvmohan_password": "123456" }` | `lvmohan_id` |
+| `/api/lvmohan/admin/users/:lvmohan_id` | PUT | Header + 需要修改的字段 | 修改结果 |
+| `/api/lvmohan/admin/users/:lvmohan_id` | DELETE | Header | 删除结果 |
+| `/api/lvmohan/admin/users/:lvmohan_id/password` | PUT | Header + `{ "lvmohan_password": "123456" }` | 密码已重置 |
+| `/api/lvmohan/admin/users/:lvmohan_id/status` | PUT | Header | 启用/禁用切换结果 |
+| `/api/lvmohan/admin/comments` | GET | Header + `?lvmohan_page=1&lvmohan_page_size=10&lvmohan_keyword=好听` | 评论分页列表（含用户昵称、歌曲名） |
+| `/api/lvmohan/admin/comments/:lvmohan_id` | GET | Header | 评论详情 |
+| `/api/lvmohan/admin/comments` | POST | Header + `{ "lvmohan_song_id": 1, "lvmohan_user_id": 1, "lvmohan_content": "评论内容" }` | `lvmohan_id` |
+| `/api/lvmohan/admin/comments/:lvmohan_id` | PUT | Header + `{ "lvmohan_status": 0 }` | 修改结果 |
+| `/api/lvmohan/admin/comments/:lvmohan_id` | DELETE | Header | 删除结果 |
+
+**响应示例（仪表盘统计）**
+
+```json
+{
+  "code": 0,
+  "msg": "获取仪表盘数据成功",
+  "data": {
+    "lvmohan_summary": {
+      "lvmohan_user_total": 8,
+      "lvmohan_song_total": 16,
+      "lvmohan_playlist_total": 8,
+      "lvmohan_comment_total": 12,
+      "lvmohan_play_total": 18248900
+    },
+    "lvmohan_trend": [{ "lvmohan_date": "11-28", "lvmohan_count": 5 }],
+    "lvmohan_category": [{ "lvmohan_name": "流行", "lvmohan_count": 3, "lvmohan_play_count": 3745100 }],
+    "lvmohan_top_songs": [{ "lvmohan_id": 5, "lvmohan_name": "山海邮局", "lvmohan_play_count": 1874200 }],
+    "lvmohan_latest_comments": [{ "lvmohan_id": 12, "lvmohan_content": "…", "lvmohan_nickname": "苏小暖" }]
+  }
+}
+```
+
+- 修改时间：2026-11-30 15:10

@@ -9,6 +9,17 @@ const express = require('express');
 const cors = require('cors');
 
 const lvmohan_database_route = require('./routes/lvmohan_database_route');
+const lvmohan_song_route = require('./routes/lvmohan_song_route');
+const lvmohan_playlist_route = require('./routes/lvmohan_playlist_route');
+const lvmohan_admin_route = require('./routes/lvmohan_admin_route');
+const {
+  lvmohan_artist_router,
+  lvmohan_banner_router,
+  lvmohan_search_router,
+  lvmohan_comment_router,
+  lvmohan_action_router,
+  lvmohan_auth_router
+} = require('./routes/lvmohan_public_route');
 
 const lvmohan_app = express();
 const lvmohan_PORT = 9119;
@@ -28,6 +39,15 @@ lvmohan_app.use(function (req, res, next) {
 
 // 接口路由（统一 /api 前缀）
 lvmohan_app.use('/api/lvmohan/database', lvmohan_database_route);
+lvmohan_app.use('/api/lvmohan/songs', lvmohan_song_route);
+lvmohan_app.use('/api/lvmohan/playlists', lvmohan_playlist_route);
+lvmohan_app.use('/api/lvmohan/artists', lvmohan_artist_router);
+lvmohan_app.use('/api/lvmohan/banners', lvmohan_banner_router);
+lvmohan_app.use('/api/lvmohan/search', lvmohan_search_router);
+lvmohan_app.use('/api/lvmohan/comments', lvmohan_comment_router);
+lvmohan_app.use('/api/lvmohan/actions', lvmohan_action_router);
+lvmohan_app.use('/api/lvmohan/auth', lvmohan_auth_router);
+lvmohan_app.use('/api/lvmohan/admin', lvmohan_admin_route);
 
 // 未匹配的接口
 lvmohan_app.use('/api', function (req, res) {

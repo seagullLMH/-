@@ -37,6 +37,11 @@ function lvmohan_getConnection(lvmohan_override) {
   return mysql.createConnection(lvmohan_options);
 }
 
+// 业务查询统一走连接池
+const lvmohan_pool = mysql.createPool(
+  Object.assign({}, lvmohan_dbConfig, { waitForConnections: true, connectionLimit: 10, queueLimit: 0 })
+);
+
 /**
  * 测试数据库连接并返回服务器信息
  * @param {Object} lvmohan_override 需要覆盖的连接参数
@@ -72,6 +77,7 @@ async function lvmohan_testConnection(lvmohan_override) {
 
 module.exports = {
   lvmohan_dbConfig,
+  lvmohan_pool,
   lvmohan_getConnection,
   lvmohan_testConnection
 };
