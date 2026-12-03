@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：后台用户管理页（搜索分页、新增用户、编辑资料、重置密码、启用/禁用、删除）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户管理 | 网易云音乐后台</title>
+  <link rel="stylesheet" href="../fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="../css/lvmohan_admin.css" />
+</head>
+
+<body>
+  <div class="lvmohan_admin">
+
+    <aside class="lvmohan_admin__side">
+      <div class="lvmohan_admin__logo">
+        <span data-lvmohan-icon="note"></span>
+        <div>网易云音乐后台<small>吕墨涵 · 24005240119</small></div>
+      </div>
+      <nav class="lvmohan_admin__nav" data-lvmohan-admin-nav></nav>
+      <div class="lvmohan_admin__side-foot">高级网页设计 I<br />三级项目 · 路径 A</div>
+    </aside>
+
+    <div class="lvmohan_admin__main">
+      <header class="lvmohan_admin__header">
+        <h1 class="lvmohan_admin__title">用户管理</h1>
+        <div class="lvmohan_admin__user" data-lvmohan-admin-user></div>
+        <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" data-lvmohan-admin-logout>退出登录</button>
+      </header>
+
+      <div class="lvmohan_admin__body">
+
+        <div class="lvmohan_admin__toolbar">
+          <div class="lvmohan_admin__search">
+            <span data-lvmohan-icon="search"></span>
+            <input id="lvmohan_admin_keyword" placeholder="搜索用户名 / 昵称" />
+          </div>
+          <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" id="lvmohan_admin_search_btn">搜索</button>
+          <button class="lvmohan_admin__btn" id="lvmohan_admin_add_btn">
+            <span data-lvmohan-icon="plus"></span>新增用户
+          </button>
+        </div>
+
+        <div class="lvmohan_admin__tablewrap">
+          <table class="lvmohan_admin__table">
+            <thead>
+              <tr>
+                <th style="width:64px">ID</th>
+                <th>用户</th>
+                <th style="width:130px">用户名</th>
+                <th style="width:150px">个性签名</th>
+                <th style="width:80px">状态</th>
+                <th style="width:150px">注册时间</th>
+                <th style="width:240px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="lvmohan_admin_tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="lvmohan_admin__pager" id="lvmohan_admin_pager"></div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 用户弹窗 -->
+  <div class="lvmohan_admin__mask" id="lvmohan_admin_modal">
+    <div class="lvmohan_admin__modal">
+      <h2 class="lvmohan_admin__modal-title" id="lvmohan_admin_modal_title">新增用户</h2>
+      <div class="lvmohan_admin__field">
+        <label>用户名</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_username" placeholder="3-20 位字母或数字" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>昵称</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_nickname" placeholder="用户昵称" />
+      </div>
+      <div class="lvmohan_admin__field" id="lvmohan_admin_password_field">
+        <label>密码</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_password" type="text" value="123456" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>头像地址</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_avatar" value="/images/avatars/lvmohan_avatar_01.jpg" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>个性签名</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_signature" placeholder="这个人很懒，什么都没写" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>状态</label>
+        <select class="lvmohan_admin__select" id="lvmohan_admin_f_status">
+          <option value="1">正常</option>
+          <option value="0">禁用</option>
+        </select>
+      </div>
+      <div class="lvmohan_admin__modal-foot">
+        <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" data-lvmohan-close="lvmohan_admin_modal">取消</button>
+        <button class="lvmohan_admin__btn" id="lvmohan_admin_save_btn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/lvmohan_icon.js"></script>
+  <script src="../js/lvmohan_admin.js"></script>
+  <script src="../js/lvmohan_admin_users.js"></script>
+</body>
+
+</html>

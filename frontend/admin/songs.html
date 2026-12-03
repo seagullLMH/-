@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：后台歌曲管理页（关键词搜索、分页列表、新增/编辑/删除歌曲）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歌曲管理 | 网易云音乐后台</title>
+  <link rel="stylesheet" href="../fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="../css/lvmohan_admin.css" />
+</head>
+
+<body>
+  <div class="lvmohan_admin">
+
+    <aside class="lvmohan_admin__side">
+      <div class="lvmohan_admin__logo">
+        <span data-lvmohan-icon="note"></span>
+        <div>网易云音乐后台<small>吕墨涵 · 24005240119</small></div>
+      </div>
+      <nav class="lvmohan_admin__nav" data-lvmohan-admin-nav></nav>
+      <div class="lvmohan_admin__side-foot">高级网页设计 I<br />三级项目 · 路径 A</div>
+    </aside>
+
+    <div class="lvmohan_admin__main">
+      <header class="lvmohan_admin__header">
+        <h1 class="lvmohan_admin__title">歌曲管理</h1>
+        <div class="lvmohan_admin__user" data-lvmohan-admin-user></div>
+        <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" data-lvmohan-admin-logout>退出登录</button>
+      </header>
+
+      <div class="lvmohan_admin__body">
+
+        <div class="lvmohan_admin__toolbar">
+          <div class="lvmohan_admin__search">
+            <span data-lvmohan-icon="search"></span>
+            <input id="lvmohan_admin_keyword" placeholder="搜索歌曲名 / 歌手名" />
+          </div>
+          <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" id="lvmohan_admin_search_btn">搜索</button>
+          <button class="lvmohan_admin__btn" id="lvmohan_admin_add_btn">
+            <span data-lvmohan-icon="plus"></span>新增歌曲
+          </button>
+        </div>
+
+        <div class="lvmohan_admin__tablewrap">
+          <table class="lvmohan_admin__table">
+            <thead>
+              <tr>
+                <th style="width:64px">ID</th>
+                <th>歌曲</th>
+                <th style="width:130px">歌手</th>
+                <th style="width:130px">专辑</th>
+                <th style="width:90px">分类</th>
+                <th style="width:80px">时长</th>
+                <th style="width:100px">播放量</th>
+                <th style="width:170px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="lvmohan_admin_tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="lvmohan_admin__pager" id="lvmohan_admin_pager"></div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="lvmohan_admin__mask" id="lvmohan_admin_modal">
+    <div class="lvmohan_admin__modal">
+      <h2 class="lvmohan_admin__modal-title" id="lvmohan_admin_modal_title">新增歌曲</h2>
+      <div class="lvmohan_admin__field">
+        <label>歌曲名称</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_name" placeholder="请输入歌曲名称" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>歌手</label>
+        <select class="lvmohan_admin__select" id="lvmohan_admin_f_artist"></select>
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>专辑 ID</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_album" type="number" min="1" value="1" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>分类</label>
+        <select class="lvmohan_admin__select" id="lvmohan_admin_f_category">
+          <option>流行</option>
+          <option>民谣</option>
+          <option>摇滚</option>
+          <option>电子</option>
+          <option>治愈</option>
+          <option>古风</option>
+          <option>说唱</option>
+          <option>独立</option>
+        </select>
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>封面地址</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_cover" value="/images/covers/lvmohan_cover_01.jpg" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>音频地址</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_audio" value="/audio/lvmohan_song_01.wav" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>时长（秒）</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_f_duration" type="number" min="1" value="200" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label>歌词（每行一句）</label>
+        <textarea class="lvmohan_admin__textarea" id="lvmohan_admin_f_lyric"></textarea>
+      </div>
+      <div class="lvmohan_admin__modal-foot">
+        <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" data-lvmohan-close="lvmohan_admin_modal">取消</button>
+        <button class="lvmohan_admin__btn" id="lvmohan_admin_save_btn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/lvmohan_icon.js"></script>
+  <script src="../js/lvmohan_admin.js"></script>
+  <script src="../js/lvmohan_admin_songs.js"></script>
+</body>
+
+</html>

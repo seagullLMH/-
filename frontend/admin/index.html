@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：后台数据看板（统计卡片、近 7 日播放趋势折线图、分类分布饼图、热门歌曲 Top10、最新评论）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据看板 | 网易云音乐后台</title>
+  <link rel="stylesheet" href="../fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="../css/lvmohan_admin.css" />
+</head>
+
+<body>
+  <div class="lvmohan_admin">
+
+    <aside class="lvmohan_admin__side">
+      <div class="lvmohan_admin__logo">
+        <span data-lvmohan-icon="note"></span>
+        <div>网易云音乐后台<small>吕墨涵 · 24005240119</small></div>
+      </div>
+      <nav class="lvmohan_admin__nav" data-lvmohan-admin-nav></nav>
+      <div class="lvmohan_admin__side-foot">高级网页设计 I<br />三级项目 · 路径 A</div>
+    </aside>
+
+    <div class="lvmohan_admin__main">
+      <header class="lvmohan_admin__header">
+        <h1 class="lvmohan_admin__title">数据看板</h1>
+        <div class="lvmohan_admin__user" data-lvmohan-admin-user></div>
+        <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" data-lvmohan-admin-logout>退出登录</button>
+      </header>
+
+      <div class="lvmohan_admin__body">
+
+        <section class="lvmohan_admin__cards" id="lvmohan_admin_cards"></section>
+
+        <section class="lvmohan_admin__panels">
+          <div class="lvmohan_admin__panel">
+            <div class="lvmohan_admin__panel-head">
+              <h2 class="lvmohan_admin__panel-title">近 7 日播放趋势</h2>
+              <span class="lvmohan_admin__panel-sub">数据来源：播放历史表</span>
+            </div>
+            <div class="lvmohan_admin__chart" id="lvmohan_admin_trend"></div>
+          </div>
+          <div class="lvmohan_admin__panel">
+            <div class="lvmohan_admin__panel-head">
+              <h2 class="lvmohan_admin__panel-title">歌曲分类分布</h2>
+              <span class="lvmohan_admin__panel-sub">按歌曲数量</span>
+            </div>
+            <div class="lvmohan_admin__chart" id="lvmohan_admin_category"></div>
+          </div>
+        </section>
+
+        <section class="lvmohan_admin__panels">
+          <div class="lvmohan_admin__panel">
+            <div class="lvmohan_admin__panel-head">
+              <h2 class="lvmohan_admin__panel-title">热门歌曲 Top 10</h2>
+              <a class="lvmohan_admin__panel-sub" href="songs.html">前往歌曲管理 →</a>
+            </div>
+            <div class="lvmohan_admin__tablewrap">
+              <table class="lvmohan_admin__table">
+                <thead>
+                  <tr>
+                    <th style="width:52px">排名</th>
+                    <th>歌曲</th>
+                    <th style="width:120px">播放量</th>
+                  </tr>
+                </thead>
+                <tbody id="lvmohan_admin_top"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="lvmohan_admin__panel">
+            <div class="lvmohan_admin__panel-head">
+              <h2 class="lvmohan_admin__panel-title">最新评论</h2>
+              <a class="lvmohan_admin__panel-sub" href="comments.html">前往评论管理 →</a>
+            </div>
+            <div id="lvmohan_admin_comments"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/lib/echarts.min.js"></script>
+  <script src="../js/lvmohan_icon.js"></script>
+  <script src="../js/lvmohan_admin.js"></script>
+  <script src="../js/lvmohan_admin_index.js"></script>
+</body>
+
+</html>

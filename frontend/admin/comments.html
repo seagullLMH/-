@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：后台评论管理页（搜索分页、审核状态切换、删除、新增评论）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>评论管理 | 网易云音乐后台</title>
+  <link rel="stylesheet" href="../fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="../css/lvmohan_admin.css" />
+</head>
+
+<body>
+  <div class="lvmohan_admin">
+
+    <aside class="lvmohan_admin__side">
+      <div class="lvmohan_admin__logo">
+        <span data-lvmohan-icon="note"></span>
+        <div>网易云音乐后台<small>吕墨涵 · 24005240119</small></div>
+      </div>
+      <nav class="lvmohan_admin__nav" data-lvmohan-admin-nav></nav>
+      <div class="lvmohan_admin__side-foot">高级网页设计 I<br />三级项目 · 路径 A</div>
+    </aside>
+
+    <div class="lvmohan_admin__main">
+      <header class="lvmohan_admin__header">
+        <h1 class="lvmohan_admin__title">评论管理</h1>
+        <div class="lvmohan_admin__user" data-lvmohan-admin-user></div>
+        <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" data-lvmohan-admin-logout>退出登录</button>
+      </header>
+
+      <div class="lvmohan_admin__body">
+
+        <div class="lvmohan_admin__toolbar">
+          <div class="lvmohan_admin__search">
+            <span data-lvmohan-icon="search"></span>
+            <input id="lvmohan_admin_keyword" placeholder="搜索评论内容" />
+          </div>
+          <button class="lvmohan_admin__btn lvmohan_admin__btn--ghost" id="lvmohan_admin_search_btn">搜索</button>
+        </div>
+
+        <div class="lvmohan_admin__tablewrap">
+          <table class="lvmohan_admin__table">
+            <thead>
+              <tr>
+                <th style="width:64px">ID</th>
+                <th style="width:130px">用户</th>
+                <th style="width:150px">歌曲</th>
+                <th>评论内容</th>
+                <th style="width:80px">点赞</th>
+                <th style="width:80px">状态</th>
+                <th style="width:150px">时间</th>
+                <th style="width:180px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="lvmohan_admin_tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="lvmohan_admin__pager" id="lvmohan_admin_pager"></div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/lvmohan_icon.js"></script>
+  <script src="../js/lvmohan_admin.js"></script>
+  <script src="../js/lvmohan_admin_comments.js"></script>
+</body>
+
+</html>
