@@ -26,9 +26,9 @@ async function lvmohan_search(lvmohan_req, lvmohan_res) {
             s.lvmohan_category, s.lvmohan_play_count, a.lvmohan_name AS lvmohan_artist_name
      FROM lvmohan_song s
      LEFT JOIN lvmohan_artist a ON a.lvmohan_id = s.lvmohan_artist_id
-     WHERE s.lvmohan_name LIKE ? OR a.lvmohan_name LIKE ?
+     WHERE s.lvmohan_name LIKE ? OR a.lvmohan_name LIKE ? OR s.lvmohan_category LIKE ?
      ORDER BY s.lvmohan_play_count DESC LIMIT 20`,
-    [lvmohan_like, lvmohan_like]
+    [lvmohan_like, lvmohan_like, lvmohan_like]
   );
 
   const [lvmohan_playlists] = await lvmohan_pool.query(

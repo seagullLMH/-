@@ -303,7 +303,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 
 ---
 
-## 9. 推荐类接口补充 audioUrl 字段（修改说明）
+## 附录 A：推荐类接口补充 audioUrl 字段（修改说明）
 
 - 接口路径：`/api/lvmohan/recommend/daily`、`/api/lvmohan/recommend/similar/:lvmohan_id`、`/api/lvmohan/recommend/hot`
 - HTTP 方法：`GET`（接口本身未变，仅补充响应字段）
@@ -338,7 +338,21 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 }
 ```
 
-- 修改时间：2026-12-03 17:20
+- 修改时间：2026-12-03 17:45
+
+---
+
+## 附录 B：全站搜索接口补充分类匹配（修改说明）
+
+- 接口路径：`/api/lvmohan/search`
+- HTTP 方法：`GET`
+- 请求参数：不变，`lvmohan_keyword`（必填）
+- 修改内容：歌曲匹配条件由「歌曲名 / 歌手名」扩展为「歌曲名 / 歌手名 / 歌曲分类」，
+  使「治愈」「摇滚」这类曲风关键词也能检索到歌曲；歌单与歌手匹配规则不变
+- 响应格式：不变，仍为 `{ code, msg, data: { lvmohan_keyword, lvmohan_songs, lvmohan_playlists, lvmohan_artists, lvmohan_total } }`
+- 示例：`GET /api/lvmohan/search?lvmohan_keyword=治愈` 的 `lvmohan_songs` 返回该分类下按播放量倒序的歌曲
+
+- 修改时间：2026-12-03 17:45
 
 ---
 
