@@ -6,3 +6,6 @@ npm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+.workbuddy/
+.trae-html-share-packages/
+.screenshots/

@@ -31,5 +31,17 @@
 
 ## 前端约定
 
+- 页面形态：移动端 App（375×812 手机壳 `.lvmohan_phone`），禁止 PC 端布局作为前台页面
+- 公共层固定复用，不得重写：`css/lvmohan_common.css`、`js/lvmohan_icon.js`、`js/lvmohan_request.js`（`lvmohan_api`）、`js/lvmohan_ui.js`（`lvmohan_ui`）、`js/lvmohan_player.js`（`lvmohan_player`）
+- 每个页面独立一个 `css/lvmohan_<页面>.css` 与 `js/lvmohan_<页面>.js`；脚本加载顺序：icon → request → ui → player → 页面脚本
 - 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）
 - 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；文件名包含 `detail` 的页面除外
+- 项目总导航页为 `frontend/about.html`（`index.html` 为发现首页，不再承担导航职责）
+
+## 图标约定（iconfont）
+
+- 所有图标只能来自 **iconfont.cn 阿里巴巴矢量图标库** 的图标项目，不得使用手写 SVG、图片图标或第三方图标库
+- 图标工程位于 `iconfont/`：`_build/icons.js` 为图形源，`node _build/build.js` 生成 SVG、字体（woff2/ttf）、CSS 与预览页
+- 产物复制到 `frontend/fonts/`（`lvmohan_iconfont.woff2`、`.ttf`、`.css`），页面 `<head>` 中先引入该 CSS
+- 页面里只写占位 `<span data-lvmohan-icon="home"></span>`，由 `js/lvmohan_icon.js` 统一渲染；
+  新增图标时在该文件 `lvmohan_ICON_MAP` 中登记「逻辑名 → iconfont 类名」，禁止在页面里直接拼接图标类名
