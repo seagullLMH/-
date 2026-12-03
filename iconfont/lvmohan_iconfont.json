@@ -1,0 +1,335 @@
+{
+  "font_family": "lvmohan_iconfont",
+  "glyphs": {
+    "lvmohan-add-playlist": {
+      "font_class": "lvmohan-add-playlist",
+      "unicode": "e001",
+      "unicode_decimal": 57345
+    },
+    "lvmohan-artist": {
+      "font_class": "lvmohan-artist",
+      "unicode": "e002",
+      "unicode_decimal": 57346
+    },
+    "lvmohan-audiobook": {
+      "font_class": "lvmohan-audiobook",
+      "unicode": "e003",
+      "unicode_decimal": 57347
+    },
+    "lvmohan-back": {
+      "font_class": "lvmohan-back",
+      "unicode": "e004",
+      "unicode_decimal": 57348
+    },
+    "lvmohan-bell": {
+      "font_class": "lvmohan-bell",
+      "unicode": "e005",
+      "unicode_decimal": 57349
+    },
+    "lvmohan-bulb": {
+      "font_class": "lvmohan-bulb",
+      "unicode": "e006",
+      "unicode_decimal": 57350
+    },
+    "lvmohan-card": {
+      "font_class": "lvmohan-card",
+      "unicode": "e007",
+      "unicode_decimal": 57351
+    },
+    "lvmohan-chart": {
+      "font_class": "lvmohan-chart",
+      "unicode": "e008",
+      "unicode_decimal": 57352
+    },
+    "lvmohan-check": {
+      "font_class": "lvmohan-check",
+      "unicode": "e009",
+      "unicode_decimal": 57353
+    },
+    "lvmohan-chevron-down": {
+      "font_class": "lvmohan-chevron-down",
+      "unicode": "e00a",
+      "unicode_decimal": 57354
+    },
+    "lvmohan-chevron-right": {
+      "font_class": "lvmohan-chevron-right",
+      "unicode": "e00b",
+      "unicode_decimal": 57355
+    },
+    "lvmohan-clock": {
+      "font_class": "lvmohan-clock",
+      "unicode": "e00c",
+      "unicode_decimal": 57356
+    },
+    "lvmohan-close": {
+      "font_class": "lvmohan-close",
+      "unicode": "e00d",
+      "unicode_decimal": 57357
+    },
+    "lvmohan-cloud": {
+      "font_class": "lvmohan-cloud",
+      "unicode": "e00e",
+      "unicode_decimal": 57358
+    },
+    "lvmohan-comment": {
+      "font_class": "lvmohan-comment",
+      "unicode": "e00f",
+      "unicode_decimal": 57359
+    },
+    "lvmohan-download": {
+      "font_class": "lvmohan-download",
+      "unicode": "e010",
+      "unicode_decimal": 57360
+    },
+    "lvmohan-dress": {
+      "font_class": "lvmohan-dress",
+      "unicode": "e011",
+      "unicode_decimal": 57361
+    },
+    "lvmohan-edit": {
+      "font_class": "lvmohan-edit",
+      "unicode": "e012",
+      "unicode_decimal": 57362
+    },
+    "lvmohan-eye": {
+      "font_class": "lvmohan-eye",
+      "unicode": "e013",
+      "unicode_decimal": 57363
+    },
+    "lvmohan-feedback": {
+      "font_class": "lvmohan-feedback",
+      "unicode": "e014",
+      "unicode_decimal": 57364
+    },
+    "lvmohan-flame": {
+      "font_class": "lvmohan-flame",
+      "unicode": "e015",
+      "unicode_decimal": 57365
+    },
+    "lvmohan-forward": {
+      "font_class": "lvmohan-forward",
+      "unicode": "e016",
+      "unicode_decimal": 57366
+    },
+    "lvmohan-genre": {
+      "font_class": "lvmohan-genre",
+      "unicode": "e017",
+      "unicode_decimal": 57367
+    },
+    "lvmohan-grid": {
+      "font_class": "lvmohan-grid",
+      "unicode": "e018",
+      "unicode_decimal": 57368
+    },
+    "lvmohan-headset": {
+      "font_class": "lvmohan-headset",
+      "unicode": "e019",
+      "unicode_decimal": 57369
+    },
+    "lvmohan-heart": {
+      "font_class": "lvmohan-heart",
+      "unicode": "e01a",
+      "unicode_decimal": 57370
+    },
+    "lvmohan-home": {
+      "font_class": "lvmohan-home",
+      "unicode": "e01b",
+      "unicode_decimal": 57371
+    },
+    "lvmohan-image": {
+      "font_class": "lvmohan-image",
+      "unicode": "e01c",
+      "unicode_decimal": 57372
+    },
+    "lvmohan-info": {
+      "font_class": "lvmohan-info",
+      "unicode": "e01d",
+      "unicode_decimal": 57373
+    },
+    "lvmohan-lock": {
+      "font_class": "lvmohan-lock",
+      "unicode": "e01e",
+      "unicode_decimal": 57374
+    },
+    "lvmohan-menu": {
+      "font_class": "lvmohan-menu",
+      "unicode": "e01f",
+      "unicode_decimal": 57375
+    },
+    "lvmohan-message": {
+      "font_class": "lvmohan-message",
+      "unicode": "e020",
+      "unicode_decimal": 57376
+    },
+    "lvmohan-mic": {
+      "font_class": "lvmohan-mic",
+      "unicode": "e021",
+      "unicode_decimal": 57377
+    },
+    "lvmohan-minus": {
+      "font_class": "lvmohan-minus",
+      "unicode": "e022",
+      "unicode_decimal": 57378
+    },
+    "lvmohan-more": {
+      "font_class": "lvmohan-more",
+      "unicode": "e023",
+      "unicode_decimal": 57379
+    },
+    "lvmohan-mute": {
+      "font_class": "lvmohan-mute",
+      "unicode": "e024",
+      "unicode_decimal": 57380
+    },
+    "lvmohan-next": {
+      "font_class": "lvmohan-next",
+      "unicode": "e025",
+      "unicode_decimal": 57381
+    },
+    "lvmohan-note": {
+      "font_class": "lvmohan-note",
+      "unicode": "e026",
+      "unicode_decimal": 57382
+    },
+    "lvmohan-pause": {
+      "font_class": "lvmohan-pause",
+      "unicode": "e027",
+      "unicode_decimal": 57383
+    },
+    "lvmohan-play": {
+      "font_class": "lvmohan-play",
+      "unicode": "e028",
+      "unicode_decimal": 57384
+    },
+    "lvmohan-playlist": {
+      "font_class": "lvmohan-playlist",
+      "unicode": "e029",
+      "unicode_decimal": 57385
+    },
+    "lvmohan-plus": {
+      "font_class": "lvmohan-plus",
+      "unicode": "e02a",
+      "unicode_decimal": 57386
+    },
+    "lvmohan-post": {
+      "font_class": "lvmohan-post",
+      "unicode": "e02b",
+      "unicode_decimal": 57387
+    },
+    "lvmohan-prev": {
+      "font_class": "lvmohan-prev",
+      "unicode": "e02c",
+      "unicode_decimal": 57388
+    },
+    "lvmohan-rank": {
+      "font_class": "lvmohan-rank",
+      "unicode": "e02d",
+      "unicode_decimal": 57389
+    },
+    "lvmohan-recognize": {
+      "font_class": "lvmohan-recognize",
+      "unicode": "e02e",
+      "unicode_decimal": 57390
+    },
+    "lvmohan-refresh": {
+      "font_class": "lvmohan-refresh",
+      "unicode": "e02f",
+      "unicode_decimal": 57391
+    },
+    "lvmohan-repeat": {
+      "font_class": "lvmohan-repeat",
+      "unicode": "e030",
+      "unicode_decimal": 57392
+    },
+    "lvmohan-repeat-one": {
+      "font_class": "lvmohan-repeat-one",
+      "unicode": "e031",
+      "unicode_decimal": 57393
+    },
+    "lvmohan-robot": {
+      "font_class": "lvmohan-robot",
+      "unicode": "e032",
+      "unicode_decimal": 57394
+    },
+    "lvmohan-scan": {
+      "font_class": "lvmohan-scan",
+      "unicode": "e033",
+      "unicode_decimal": 57395
+    },
+    "lvmohan-search": {
+      "font_class": "lvmohan-search",
+      "unicode": "e034",
+      "unicode_decimal": 57396
+    },
+    "lvmohan-settings": {
+      "font_class": "lvmohan-settings",
+      "unicode": "e035",
+      "unicode_decimal": 57397
+    },
+    "lvmohan-share": {
+      "font_class": "lvmohan-share",
+      "unicode": "e036",
+      "unicode_decimal": 57398
+    },
+    "lvmohan-shop": {
+      "font_class": "lvmohan-shop",
+      "unicode": "e037",
+      "unicode_decimal": 57399
+    },
+    "lvmohan-shuffle": {
+      "font_class": "lvmohan-shuffle",
+      "unicode": "e038",
+      "unicode_decimal": 57400
+    },
+    "lvmohan-sparkle": {
+      "font_class": "lvmohan-sparkle",
+      "unicode": "e039",
+      "unicode_decimal": 57401
+    },
+    "lvmohan-star": {
+      "font_class": "lvmohan-star",
+      "unicode": "e03a",
+      "unicode_decimal": 57402
+    },
+    "lvmohan-ticket": {
+      "font_class": "lvmohan-ticket",
+      "unicode": "e03b",
+      "unicode_decimal": 57403
+    },
+    "lvmohan-timer": {
+      "font_class": "lvmohan-timer",
+      "unicode": "e03c",
+      "unicode_decimal": 57404
+    },
+    "lvmohan-together": {
+      "font_class": "lvmohan-together",
+      "unicode": "e03d",
+      "unicode_decimal": 57405
+    },
+    "lvmohan-trash": {
+      "font_class": "lvmohan-trash",
+      "unicode": "e03e",
+      "unicode_decimal": 57406
+    },
+    "lvmohan-user": {
+      "font_class": "lvmohan-user",
+      "unicode": "e03f",
+      "unicode_decimal": 57407
+    },
+    "lvmohan-video": {
+      "font_class": "lvmohan-video",
+      "unicode": "e040",
+      "unicode_decimal": 57408
+    },
+    "lvmohan-vip": {
+      "font_class": "lvmohan-vip",
+      "unicode": "e041",
+      "unicode_decimal": 57409
+    },
+    "lvmohan-volume": {
+      "font_class": "lvmohan-volume",
+      "unicode": "e042",
+      "unicode_decimal": 57410
+    }
+  }
+}

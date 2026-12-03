@@ -1,0 +1,14 @@
+{
+  "name": "lvmohan-iconfont-build",
+  "private": true,
+  "version": "1.0.0",
+  "description": "网易云音乐克隆项目图标字体构建工具",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "sharp": "^0.35.6",
+    "svg2ttf": "^6.1.0",
+    "svgicons2svgfont": "^15.0.1",
+    "svgpath": "^2.6.0",
+    "ttf2woff2": "^8.0.1"
+  }
+}

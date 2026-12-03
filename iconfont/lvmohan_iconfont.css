@@ -1,0 +1,93 @@
+/*!
+ * lvmohan_iconfont v1.0
+ * 网易云音乐 App 界面图标（高保真临摹），24×24 网格，单色可染色
+ * 生成工具：iconfont/_build/build.js
+ */
+
+@font-face {
+  font-family: "lvmohan_iconfont";
+  src: url("./lvmohan_iconfont.woff2") format("woff2"),
+       url("./lvmohan_iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.lvmohan-icon {
+  font-family: "lvmohan_iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: -0.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  speak: none;
+}
+
+.lvmohan-icon-add-playlist:before { content: "\e001"; }
+.lvmohan-icon-artist:before { content: "\e002"; }
+.lvmohan-icon-audiobook:before { content: "\e003"; }
+.lvmohan-icon-back:before { content: "\e004"; }
+.lvmohan-icon-bell:before { content: "\e005"; }
+.lvmohan-icon-bulb:before { content: "\e006"; }
+.lvmohan-icon-card:before { content: "\e007"; }
+.lvmohan-icon-chart:before { content: "\e008"; }
+.lvmohan-icon-check:before { content: "\e009"; }
+.lvmohan-icon-chevron-down:before { content: "\e00a"; }
+.lvmohan-icon-chevron-right:before { content: "\e00b"; }
+.lvmohan-icon-clock:before { content: "\e00c"; }
+.lvmohan-icon-close:before { content: "\e00d"; }
+.lvmohan-icon-cloud:before { content: "\e00e"; }
+.lvmohan-icon-comment:before { content: "\e00f"; }
+.lvmohan-icon-download:before { content: "\e010"; }
+.lvmohan-icon-dress:before { content: "\e011"; }
+.lvmohan-icon-edit:before { content: "\e012"; }
+.lvmohan-icon-eye:before { content: "\e013"; }
+.lvmohan-icon-feedback:before { content: "\e014"; }
+.lvmohan-icon-flame:before { content: "\e015"; }
+.lvmohan-icon-forward:before { content: "\e016"; }
+.lvmohan-icon-genre:before { content: "\e017"; }
+.lvmohan-icon-grid:before { content: "\e018"; }
+.lvmohan-icon-headset:before { content: "\e019"; }
+.lvmohan-icon-heart:before { content: "\e01a"; }
+.lvmohan-icon-home:before { content: "\e01b"; }
+.lvmohan-icon-image:before { content: "\e01c"; }
+.lvmohan-icon-info:before { content: "\e01d"; }
+.lvmohan-icon-lock:before { content: "\e01e"; }
+.lvmohan-icon-menu:before { content: "\e01f"; }
+.lvmohan-icon-message:before { content: "\e020"; }
+.lvmohan-icon-mic:before { content: "\e021"; }
+.lvmohan-icon-minus:before { content: "\e022"; }
+.lvmohan-icon-more:before { content: "\e023"; }
+.lvmohan-icon-mute:before { content: "\e024"; }
+.lvmohan-icon-next:before { content: "\e025"; }
+.lvmohan-icon-note:before { content: "\e026"; }
+.lvmohan-icon-pause:before { content: "\e027"; }
+.lvmohan-icon-play:before { content: "\e028"; }
+.lvmohan-icon-playlist:before { content: "\e029"; }
+.lvmohan-icon-plus:before { content: "\e02a"; }
+.lvmohan-icon-post:before { content: "\e02b"; }
+.lvmohan-icon-prev:before { content: "\e02c"; }
+.lvmohan-icon-rank:before { content: "\e02d"; }
+.lvmohan-icon-recognize:before { content: "\e02e"; }
+.lvmohan-icon-refresh:before { content: "\e02f"; }
+.lvmohan-icon-repeat:before { content: "\e030"; }
+.lvmohan-icon-repeat-one:before { content: "\e031"; }
+.lvmohan-icon-robot:before { content: "\e032"; }
+.lvmohan-icon-scan:before { content: "\e033"; }
+.lvmohan-icon-search:before { content: "\e034"; }
+.lvmohan-icon-settings:before { content: "\e035"; }
+.lvmohan-icon-share:before { content: "\e036"; }
+.lvmohan-icon-shop:before { content: "\e037"; }
+.lvmohan-icon-shuffle:before { content: "\e038"; }
+.lvmohan-icon-sparkle:before { content: "\e039"; }
+.lvmohan-icon-star:before { content: "\e03a"; }
+.lvmohan-icon-ticket:before { content: "\e03b"; }
+.lvmohan-icon-timer:before { content: "\e03c"; }
+.lvmohan-icon-together:before { content: "\e03d"; }
+.lvmohan-icon-trash:before { content: "\e03e"; }
+.lvmohan-icon-user:before { content: "\e03f"; }
+.lvmohan-icon-video:before { content: "\e040"; }
+.lvmohan-icon-vip:before { content: "\e041"; }
+.lvmohan-icon-volume:before { content: "\e042"; }
