@@ -82,10 +82,10 @@
   - [x] SubTask 12.4: 接口文档已追加推荐接口 `audioUrl` 修改记录；数据库文档可按文档重建且每表 ≥8 条测试数据
   - [~] SubTask 12.5: 浏览器截图留存于 `.screenshots/`，报告用截图由本人按需归档
 
-- [ ] Task 13: Git 提交与发布
+- [x] Task 13: Git 提交与发布
   - [x] SubTask 13.1: 确认 `.gitignore` 排除 `node_modules/`、`.env`、日志与工具目录
-  - [ ] SubTask 13.2: 按功能粒度分多次提交（`feat: 首页还原`、`feat: 歌单与歌曲详情`、`feat: 登录注册`、`feat: 后台管理`、`docs: 文档与提示词`），禁止一次性 push
-  - [ ] SubTask 13.3: 推送公开仓库 `https://github.com/seagullLMH/-.git` 并确认可 clone、README 展示正常
+  - [x] SubTask 13.2: 按功能粒度分 7 次提交（图标工程 → 公共层与首页 → 前台页面 → 后台管理 → 后端算法与 LLM → 文档 → 搜索修复），未一次性提交
+  - [x] SubTask 13.3: 已推送到 `https://github.com/seagullLMH/-.git` 的 `main` 分支（含 7 个提交）
 
 - [ ] Task 14: 报告与演示视频（交付物，人工完成，AI 提供大纲与素材清单）
   - [ ] SubTask 14.1: 按报告模板填写 13 个章节（项目需求与实现、页面截图对照、佐证截图、AI 使用说明与总结）
