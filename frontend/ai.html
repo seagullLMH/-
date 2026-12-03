@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：AI 音乐助手页，接入大模型（硅基流动 DeepSeek-V4.1-Flash）：AI 乐评生成 + AI 自然语言找歌
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 音乐助手 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_ai.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone">
+
+    <div class="lvmohan_statusbar lvmohan_statusbar--dark">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <header class="lvmohan_topbar lvmohan_topbar--dark" id="lvmohan_topbar">
+      <span class="lvmohan_topbar__action" style="pointer-events:none">
+        <span data-lvmohan-icon="robot"></span>
+      </span>
+      <span class="lvmohan_topbar__title">AI 音乐助手</span>
+      <span class="lvmohan_ai-status" id="lvmohan_ai_status">检测中</span>
+    </header>
+
+    <main class="lvmohan_main lvmohan_main--ai" id="lvmohan_main">
+
+      <div class="lvmohan_ai-tabs">
+        <button class="lvmohan_ai-tab lvmohan_ai-tab--active" data-lvmohan-ai-tab="review">AI 乐评</button>
+        <button class="lvmohan_ai-tab" data-lvmohan-ai-tab="search">AI 找歌</button>
+      </div>
+
+      <!-- AI 乐评 -->
+      <section class="lvmohan_ai-panel" id="lvmohan_ai_panel_review">
+        <p class="lvmohan_ai-tip">选一首歌，让 AI 写下它的听后感</p>
+        <div class="lvmohan_ai-songs" id="lvmohan_ai_songs"></div>
+        <button class="lvmohan_btn lvmohan_btn--block lvmohan_ai-submit" id="lvmohan_ai_review_btn">
+          <span data-lvmohan-icon="sparkle"></span>生成 AI 乐评
+        </button>
+        <div class="lvmohan_ai-output" id="lvmohan_ai_review_output">
+          <p class="lvmohan_ai-placeholder">生成的乐评会显示在这里</p>
+        </div>
+      </section>
+
+      <!-- AI 找歌 -->
+      <section class="lvmohan_ai-panel lvmohan_ai-panel--hide" id="lvmohan_ai_panel_search">
+        <p class="lvmohan_ai-tip">用一句话描述你想听的歌，AI 帮你理解并检索</p>
+        <textarea class="lvmohan_ai-textarea" id="lvmohan_ai_input" maxlength="120"
+          placeholder="例如：下雨天适合一个人听的安静的歌"></textarea>
+        <div class="lvmohan_ai-examples" id="lvmohan_ai_examples">
+          <button class="lvmohan_ai-example" data-lvmohan-example="下雨天适合一个人听的安静的歌">雨天 · 安静</button>
+          <button class="lvmohan_ai-example" data-lvmohan-example="适合跑步时听的节奏感强的歌">跑步 · 节奏感</button>
+          <button class="lvmohan_ai-example" data-lvmohan-example="深夜emo想哭的时候听什么">深夜 · emo</button>
+          <button class="lvmohan_ai-example" data-lvmohan-example="适合睡前放松的治愈系歌曲">睡前 · 治愈</button>
+        </div>
+        <button class="lvmohan_btn lvmohan_btn--block lvmohan_ai-submit" id="lvmohan_ai_search_btn">
+          <span data-lvmohan-icon="search"></span>开始找歌
+        </button>
+
+        <div class="lvmohan_ai-intent" id="lvmohan_ai_intent"></div>
+        <div class="lvmohan_ai-result" id="lvmohan_ai_result"></div>
+      </section>
+
+      <p class="lvmohan_ai-foot" id="lvmohan_ai_foot">大模型服务：硅基流动 · DeepSeek-V4.1-Flash</p>
+
+    </main>
+
+    <div class="lvmohan_mini" data-lvmohan-mini></div>
+    <nav class="lvmohan_tabbar" data-lvmohan-tabbar></nav>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_ai.js"></script>
+</body>
+
+</html>

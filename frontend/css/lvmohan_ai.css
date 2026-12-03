@@ -1,0 +1,284 @@
+/**
+ * 姓名：【吕墨涵】 | 学号：【24005240119】
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：AI 音乐助手样式（深色对话风格、歌曲选择器、输入区、意图卡片、打字机输出）
+ */
+
+.lvmohan_phone {
+  background: #14141a;
+}
+
+.lvmohan_main--ai {
+  color: #fff;
+  background:
+    radial-gradient(100% 34% at 50% 0%, rgba(88, 62, 200, 0.42) 0%, rgba(20, 20, 26, 0) 60%),
+    #14141a;
+}
+
+.lvmohan_ai-status {
+  flex: none;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.lvmohan_ai-status--ok {
+  color: #9ff0c4;
+  background: rgba(56, 200, 130, 0.18);
+}
+
+/* Tab */
+.lvmohan_ai-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px 6px;
+}
+
+.lvmohan_ai-tab {
+  flex: 1;
+  height: 34px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.66);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 17px;
+  transition: all 0.25s var(--lvmohan_ease);
+}
+
+.lvmohan_ai-tab--active {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #6a4bff, #c3417f);
+  box-shadow: 0 6px 16px rgba(122, 80, 255, 0.35);
+}
+
+.lvmohan_ai-panel {
+  padding: 12px 16px 0;
+}
+
+.lvmohan_ai-panel--hide {
+  display: none;
+}
+
+.lvmohan_ai-tip {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 歌曲选择 */
+.lvmohan_ai-songs {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0 4px;
+  overflow-x: auto;
+}
+
+.lvmohan_ai-songs::-webkit-scrollbar {
+  height: 0;
+}
+
+.lvmohan_ai-song {
+  flex: none;
+  width: 68px;
+  text-align: center;
+}
+
+.lvmohan_ai-song img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.25s var(--lvmohan_ease), transform 0.25s var(--lvmohan_ease);
+}
+
+.lvmohan_ai-song--active img {
+  border-color: #b78bff;
+  transform: scale(1.04);
+  box-shadow: 0 6px 18px rgba(146, 96, 255, 0.42);
+}
+
+.lvmohan_ai-song__name {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.68);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_ai-submit {
+  margin-top: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #6a4bff, #c3417f);
+  box-shadow: 0 10px 24px rgba(122, 80, 255, 0.32);
+}
+
+.lvmohan_ai-submit:disabled {
+  opacity: 0.6;
+}
+
+/* 输出 */
+.lvmohan_ai-output {
+  margin-top: 14px;
+  padding: 14px;
+  min-height: 150px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: pre-wrap;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.lvmohan_ai-placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.lvmohan_ai-meta {
+  display: block;
+  margin-top: 12px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.lvmohan_ai-cursor::after {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  content: "";
+  background: #b78bff;
+  animation: lvmohan_breath 0.9s steps(2, start) infinite;
+}
+
+/* 输入 */
+.lvmohan_ai-textarea {
+  width: 100%;
+  height: 96px;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #fff;
+  resize: none;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.lvmohan_ai-textarea:focus {
+  border-color: rgba(160, 120, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(122, 80, 255, 0.16);
+}
+
+.lvmohan_ai-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lvmohan_ai-example {
+  height: 26px;
+  padding: 0 11px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  transition: background 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_ai-example:hover {
+  background: rgba(160, 120, 255, 0.28);
+}
+
+/* 意图卡片 */
+.lvmohan_ai-intent {
+  margin-top: 14px;
+}
+
+.lvmohan_ai-intent__card {
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(106, 75, 255, 0.22), rgba(195, 65, 127, 0.16));
+  border: 1px solid rgba(160, 120, 255, 0.26);
+  border-radius: 14px;
+  animation: lvmohan_fadein 0.35s var(--lvmohan_ease) both;
+}
+
+.lvmohan_ai-intent__row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lvmohan_ai-intent__row:first-child {
+  margin-top: 0;
+}
+
+.lvmohan_ai-intent__label {
+  flex: none;
+  width: 52px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.lvmohan_ai-intent__value {
+  flex: 1;
+  color: #fff;
+}
+
+/* 结果 */
+.lvmohan_ai-result {
+  margin-top: 12px;
+}
+
+.lvmohan_ai-songrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.lvmohan_ai-songrow img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.lvmohan_ai-songrow__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvmohan_ai-songrow__name {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_ai-songrow__meta {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.lvmohan_ai-foot {
+  padding: 18px 16px 24px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.3);
+  text-align: center;
+}

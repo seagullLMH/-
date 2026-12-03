@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：注册页（用户名/昵称/密码/确认密码校验，注册成功后自动登录并跳转）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_auth.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone lvmohan_auth">
+
+    <div class="lvmohan_statusbar">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <main class="lvmohan_main" id="lvmohan_main">
+
+      <section class="lvmohan_auth-hero">
+        <div class="lvmohan_auth-logo">
+          <span data-lvmohan-icon="note"></span>
+          <span>网易云音乐</span>
+        </div>
+        <p class="lvmohan_auth-slogan">注册一个账号，收藏你喜欢的音乐</p>
+      </section>
+
+      <section class="lvmohan_auth-body">
+        <h1 class="lvmohan_auth-title">注册新账号</h1>
+
+        <div class="lvmohan_field">
+          <label class="lvmohan_field__label" for="lvmohan_reg_username">用户名</label>
+          <input class="lvmohan_input" id="lvmohan_reg_username" autocomplete="username" placeholder="3-20 位字母或数字" />
+          <div class="lvmohan_field__error" id="lvmohan_reg_username_error"></div>
+        </div>
+
+        <div class="lvmohan_field">
+          <label class="lvmohan_field__label" for="lvmohan_reg_nickname">昵称</label>
+          <input class="lvmohan_input" id="lvmohan_reg_nickname" placeholder="留空则与用户名相同" />
+          <div class="lvmohan_field__error" id="lvmohan_reg_nickname_error"></div>
+        </div>
+
+        <div class="lvmohan_field">
+          <label class="lvmohan_field__label" for="lvmohan_reg_password">密码</label>
+          <div class="lvmohan_password-wrap">
+            <input class="lvmohan_input" id="lvmohan_reg_password" type="password" autocomplete="new-password"
+              placeholder="至少 6 位" />
+            <button class="lvmohan_password-toggle" id="lvmohan_reg_eye" title="显示密码">
+              <span data-lvmohan-icon="eye"></span>
+            </button>
+          </div>
+          <div class="lvmohan_field__error" id="lvmohan_reg_password_error"></div>
+        </div>
+
+        <div class="lvmohan_field">
+          <label class="lvmohan_field__label" for="lvmohan_reg_password2">确认密码</label>
+          <input class="lvmohan_input" id="lvmohan_reg_password2" type="password" autocomplete="new-password"
+            placeholder="再输入一次密码" />
+          <div class="lvmohan_field__error" id="lvmohan_reg_password2_error"></div>
+        </div>
+
+        <label class="lvmohan_auth-agree">
+          <input type="checkbox" id="lvmohan_reg_agree" />
+          <span>我已阅读并同意《用户协议》与《隐私政策》（课程演示，无真实协议）</span>
+        </label>
+
+        <button class="lvmohan_btn lvmohan_btn--block lvmohan_auth-submit" id="lvmohan_reg_submit"
+          style="margin-top:18px">注册并登录</button>
+
+        <div class="lvmohan_auth-links">
+          <a href="login.html">已有账号，去登录</a>
+          <a href="index.html">先随便逛逛</a>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_auth.js"></script>
+</body>
+
+</html>

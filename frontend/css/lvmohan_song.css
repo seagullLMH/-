@@ -1,0 +1,381 @@
+/**
+ * 姓名：【吕墨涵】 | 学号：【24005240119】
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：歌曲详情/播放页样式（深色沉浸式：黑胶唱片、歌词滚动、进度条、控制栏、评论区）
+ */
+
+.lvmohan_phone--song {
+  background: #17171c;
+}
+
+.lvmohan_main--song {
+  color: #fff;
+  background:
+    radial-gradient(120% 40% at 50% 0%, rgba(194, 12, 12, 0.5) 0%, rgba(23, 23, 28, 0) 62%),
+    #17171c;
+}
+
+.lvmohan_topbar--dark {
+  background: transparent;
+  color: #fff;
+}
+
+/* ===== 唱片 ===== */
+.lvmohan_sd-disc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 6px;
+}
+
+.lvmohan_sd-disc__ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  padding: 16px;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #1e1e24 0 2px, #141418 2px 4px);
+  border-radius: 50%;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  animation: lvmohan_disc 20s linear infinite;
+  animation-play-state: paused;
+}
+
+.lvmohan_sd-disc__ring--playing {
+  animation-play-state: running;
+}
+
+.lvmohan_sd-disc__cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+}
+
+.lvmohan_sd-name {
+  margin-top: 18px;
+  padding: 0 24px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+.lvmohan_sd-artist {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lvmohan_sd-dot {
+  opacity: 0.5;
+}
+
+/* ===== 歌词 ===== */
+.lvmohan_sd-lyric {
+  height: 132px;
+  margin: 14px 24px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 68%, transparent 100%);
+}
+
+.lvmohan_sd-lyric__inner {
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.lvmohan_sd-lyric__line {
+  height: 33px;
+  font-size: 13.5px;
+  line-height: 33px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.3s var(--lvmohan_ease), transform 0.3s var(--lvmohan_ease);
+}
+
+.lvmohan_sd-lyric__line--active {
+  color: #fff;
+  font-weight: 600;
+  transform: scale(1.06);
+}
+
+/* ===== 进度条 ===== */
+.lvmohan_sd-progress {
+  padding: 12px 26px 0;
+}
+
+.lvmohan_sd-progress__bar {
+  position: relative;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.lvmohan_sd-progress__played {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: linear-gradient(90deg, #ec4141, #ff7a7a);
+  border-radius: 2px;
+}
+
+.lvmohan_sd-progress__dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_sd-progress__bar:hover .lvmohan_sd-progress__dot {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.lvmohan_sd-progress__time {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ===== 控制栏 ===== */
+.lvmohan_sd-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 30px 6px;
+}
+
+.lvmohan_sd-controls__side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.2s var(--lvmohan_ease), transform 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_sd-controls__side:hover {
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.lvmohan_sd-controls__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  font-size: 26px;
+  color: #fff;
+  background: linear-gradient(135deg, #ec4141, #b40b0b);
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(236, 65, 65, 0.42);
+  transition: transform 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_sd-controls__play:hover {
+  transform: scale(1.05);
+}
+
+.lvmohan_sd-controls__play:active {
+  transform: scale(0.96);
+}
+
+/* ===== 操作栏 ===== */
+.lvmohan_sd-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px 12px 6px;
+}
+
+.lvmohan_sd-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 58px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_sd-action .lvmohan_icon {
+  font-size: 22px;
+}
+
+.lvmohan_sd-action:hover {
+  color: #fff;
+}
+
+.lvmohan_sd-action--active {
+  color: #ec4141;
+}
+
+/* ===== 内容区块 ===== */
+.lvmohan_sd-section {
+  margin: 14px 14px 0;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--lvmohan_radius);
+}
+
+.lvmohan_sd-section .lvmohan_section__title {
+  font-size: 15px;
+  color: #fff;
+}
+
+.lvmohan_sd-algo {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* 相似歌曲行 */
+.lvmohan_sd-similar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lvmohan_sd-similar-item:last-child {
+  border-bottom: none;
+}
+
+.lvmohan_sd-similar-item img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.lvmohan_sd-similar-item__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvmohan_sd-similar-item__name {
+  font-size: 13.5px;
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_sd-similar-item__meta {
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.42);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_sd-similar-item__score {
+  flex: none;
+  font-size: 11px;
+  color: #ff8b8b;
+}
+
+/* ===== 评论 ===== */
+.lvmohan_sd-comment-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lvmohan_sd-comment-form .lvmohan_input {
+  height: 38px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.lvmohan_sd-comment-form .lvmohan_btn {
+  flex: none;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.lvmohan_sd-comment {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lvmohan_sd-comment:last-child {
+  border-bottom: none;
+}
+
+.lvmohan_sd-comment__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvmohan_sd-comment__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lvmohan_sd-comment__nick {
+  color: #9fc3ff;
+}
+
+.lvmohan_sd-comment__content {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  word-break: break-word;
+}
+
+/* ===== AI 乐评弹层 ===== */
+.lvmohan_sd-ai-text {
+  max-height: 46vh;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--lvmohan_text);
+  white-space: pre-wrap;
+}
+
+.lvmohan_sd-ai-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--lvmohan_text_light);
+}
+
+.lvmohan_sd-ai-foot .lvmohan_btn {
+  height: 34px;
+  padding: 0 18px;
+  font-size: 13px;
+}

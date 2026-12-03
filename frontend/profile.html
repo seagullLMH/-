@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：我的页（个人中心），还原 App 我的：用户信息、互动统计、最近播放、我的收藏、设置与退出登录
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_profile.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone">
+
+    <div class="lvmohan_statusbar">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <main class="lvmohan_main" id="lvmohan_main">
+
+      <!-- 用户信息 -->
+      <section class="lvmohan_pf-head">
+        <div class="lvmohan_pf-head__top">
+          <a class="lvmohan_pf-head__action" href="about.html" title="关于项目">
+            <span data-lvmohan-icon="info"></span>
+          </a>
+          <a class="lvmohan_pf-head__action" href="search.html" title="搜索">
+            <span data-lvmohan-icon="search"></span>
+          </a>
+        </div>
+
+        <div class="lvmohan_pf-user">
+          <img class="lvmohan_pf-avatar" id="lvmohan_pf_avatar" alt="" />
+          <div class="lvmohan_pf-user__main">
+            <h1 class="lvmohan_pf-nickname" id="lvmohan_pf_nickname">未登录</h1>
+            <p class="lvmohan_pf-sign" id="lvmohan_pf_sign">登录后同步你的收藏与播放记录</p>
+          </div>
+          <button class="lvmohan_pf-login" id="lvmohan_pf_login">登录</button>
+        </div>
+
+        <div class="lvmohan_pf-stats">
+          <div class="lvmohan_pf-stat">
+            <span class="lvmohan_pf-stat__num" id="lvmohan_pf_like">0</span>
+            <span class="lvmohan_pf-stat__label">我喜欢的</span>
+          </div>
+          <div class="lvmohan_pf-stat">
+            <span class="lvmohan_pf-stat__num" id="lvmohan_pf_collect">0</span>
+            <span class="lvmohan_pf-stat__label">收藏歌单</span>
+          </div>
+          <div class="lvmohan_pf-stat">
+            <span class="lvmohan_pf-stat__num" id="lvmohan_pf_history">0</span>
+            <span class="lvmohan_pf-stat__label">最近播放</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 快捷入口 -->
+      <section class="lvmohan_pf-quick">
+        <button class="lvmohan_pf-quick__item" data-lvmohan-pf-jump="history">
+          <span data-lvmohan-icon="clock"></span><span>最近播放</span>
+        </button>
+        <button class="lvmohan_pf-quick__item" data-lvmohan-pf-jump="like">
+          <span data-lvmohan-icon="heart"></span><span>我喜欢的</span>
+        </button>
+        <a class="lvmohan_pf-quick__item" href="playlist.html">
+          <span data-lvmohan-icon="playlist"></span><span>歌单广场</span>
+        </a>
+        <a class="lvmohan_pf-quick__item" href="recommend.html">
+          <span data-lvmohan-icon="sparkle"></span><span>每日推荐</span>
+        </a>
+      </section>
+
+      <!-- 最近播放 -->
+      <section class="lvmohan_pf-section" id="lvmohan_pf_history_section">
+        <div class="lvmohan_section__head">
+          <h2 class="lvmohan_section__title">最近播放</h2>
+          <button class="lvmohan_pf-section__action" id="lvmohan_pf_history_clear">
+            <span data-lvmohan-icon="trash"></span>清空
+          </button>
+        </div>
+        <div id="lvmohan_pf_history_list"></div>
+      </section>
+
+      <!-- 我喜欢的 -->
+      <section class="lvmohan_pf-section" id="lvmohan_pf_like_section">
+        <div class="lvmohan_section__head">
+          <h2 class="lvmohan_section__title">我喜欢的音乐</h2>
+          <span class="lvmohan_pf-section__more" id="lvmohan_pf_like_count"></span>
+        </div>
+        <div id="lvmohan_pf_like_list"></div>
+      </section>
+
+      <!-- 设置 -->
+      <section class="lvmohan_pf-list">
+        <a class="lvmohan_pf-item" href="about.html">
+          <span data-lvmohan-icon="info"></span>
+          <span class="lvmohan_pf-item__text">关于本项目</span>
+          <span class="lvmohan_pf-item__arrow" data-lvmohan-icon="arrow"></span>
+        </a>
+        <a class="lvmohan_pf-item" href="database.html">
+          <span data-lvmohan-icon="cloud"></span>
+          <span class="lvmohan_pf-item__text">数据库连接测试</span>
+          <span class="lvmohan_pf-item__arrow" data-lvmohan-icon="arrow"></span>
+        </a>
+        <a class="lvmohan_pf-item" href="admin/login.html">
+          <span data-lvmohan-icon="settings"></span>
+          <span class="lvmohan_pf-item__text">后台管理系统</span>
+          <span class="lvmohan_pf-item__arrow" data-lvmohan-icon="arrow"></span>
+        </a>
+        <button class="lvmohan_pf-item lvmohan_pf-item--danger" id="lvmohan_pf_logout">
+          <span data-lvmohan-icon="lock"></span>
+          <span class="lvmohan_pf-item__text">退出登录</span>
+          <span class="lvmohan_pf-item__arrow" data-lvmohan-icon="arrow"></span>
+        </button>
+      </section>
+
+      <p class="lvmohan_pf-foot">吕墨涵 · 24005240119 · 网易云音乐模仿与制作</p>
+
+    </main>
+
+    <div class="lvmohan_mini" data-lvmohan-mini></div>
+    <nav class="lvmohan_tabbar" data-lvmohan-tabbar></nav>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_profile.js"></script>
+</body>
+
+</html>

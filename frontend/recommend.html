@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：每日推荐页，展示后端混合推荐算法的结果与每首歌的得分构成（内容相似度/协同过滤/热度衰减）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日推荐 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_recommend.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone">
+
+    <div class="lvmohan_statusbar">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <header class="lvmohan_topbar lvmohan_topbar--fixed" id="lvmohan_topbar">
+      <a class="lvmohan_topbar__action" href="index.html" title="返回">
+        <span data-lvmohan-icon="back"></span>
+      </a>
+      <span class="lvmohan_topbar__title">每日推荐</span>
+      <button class="lvmohan_topbar__action" id="lvmohan_rec_refresh" title="换一批">
+        <span data-lvmohan-icon="refresh"></span>
+      </button>
+    </header>
+
+    <main class="lvmohan_main" id="lvmohan_main">
+
+      <!-- 头部 -->
+      <section class="lvmohan_rec-hero">
+        <div class="lvmohan_rec-hero__date">
+          <span id="lvmohan_rec_day">01</span>
+          <span class="lvmohan_rec-hero__month" id="lvmohan_rec_month">12月</span>
+        </div>
+        <div class="lvmohan_rec-hero__main">
+          <h1 class="lvmohan_rec-hero__title">根据你的听歌口味生成</h1>
+          <p class="lvmohan_rec-hero__sub" id="lvmohan_rec_sub">登录后推荐会更懂你</p>
+        </div>
+        <button class="lvmohan_rec-hero__play" id="lvmohan_rec_playall">
+          <span data-lvmohan-icon="play"></span>
+        </button>
+      </section>
+
+      <!-- 口味标签 -->
+      <div class="lvmohan_rec-taste" id="lvmohan_rec_taste"></div>
+
+      <!-- 算法说明 -->
+      <p class="lvmohan_rec-algo" id="lvmohan_rec_algo"></p>
+
+      <!-- 推荐列表 -->
+      <div class="lvmohan_rec-list" id="lvmohan_rec_list"></div>
+
+    </main>
+
+    <div class="lvmohan_mini" data-lvmohan-mini></div>
+    <nav class="lvmohan_tabbar" data-lvmohan-tabbar></nav>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_recommend.js"></script>
+</body>
+
+</html>

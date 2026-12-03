@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：歌单详情页，还原 App 歌单页：模糊背景头图、歌单信息、播放全部、收藏与曲目列表
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歌单详情 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_playlist.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone">
+
+    <div class="lvmohan_statusbar">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <header class="lvmohan_topbar lvmohan_topbar--fixed" id="lvmohan_topbar">
+      <a class="lvmohan_topbar__action" href="playlist.html" title="返回">
+        <span data-lvmohan-icon="back"></span>
+      </a>
+      <span class="lvmohan_topbar__title" id="lvmohan_pd_title">歌单</span>
+      <span class="lvmohan_topbar__action" id="lvmohan_pd_share" title="分享">
+        <span data-lvmohan-icon="share"></span>
+      </span>
+    </header>
+
+    <main class="lvmohan_main" id="lvmohan_main">
+
+      <!-- 头图 -->
+      <section class="lvmohan_pd-head" id="lvmohan_pd_head">
+        <img class="lvmohan_pd-head__bg" id="lvmohan_pd_bg" alt="" />
+        <div class="lvmohan_pd-head__inner">
+          <img class="lvmohan_pd-head__cover" id="lvmohan_pd_cover" alt="" />
+          <div class="lvmohan_pd-head__info">
+            <h1 class="lvmohan_pd-head__name" id="lvmohan_pd_name">加载中…</h1>
+            <div class="lvmohan_pd-head__creator">
+              <img class="lvmohan_avatar" id="lvmohan_pd_avatar" alt="" style="width:24px;height:24px" />
+              <span id="lvmohan_pd_creator">网易云用户</span>
+            </div>
+            <div class="lvmohan_pd-head__tags" id="lvmohan_pd_tags"></div>
+            <div class="lvmohan_pd-head__meta" id="lvmohan_pd_meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 简介 -->
+      <p class="lvmohan_pd-desc" id="lvmohan_pd_desc"></p>
+
+      <!-- 操作 -->
+      <div class="lvmohan_pd-actions">
+        <button class="lvmohan_btn lvmohan_pd-play" id="lvmohan_pd_playall">
+          <span data-lvmohan-icon="play"></span>播放全部
+        </button>
+        <button class="lvmohan_pd-collect" id="lvmohan_pd_collect">
+          <span data-lvmohan-icon="heart"></span>
+          <span id="lvmohan_pd_collect_text">收藏</span>
+        </button>
+      </div>
+
+      <!-- 曲目 -->
+      <div class="lvmohan_pd-list" id="lvmohan_pd_list"></div>
+
+    </main>
+
+    <div class="lvmohan_mini" data-lvmohan-mini></div>
+    <nav class="lvmohan_tabbar" data-lvmohan-tabbar></nav>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_playlist_detail.js"></script>
+</body>
+
+</html>

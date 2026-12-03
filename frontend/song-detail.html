@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：歌曲详情页，还原 App 播放页：黑胶唱片旋转、歌词逐行滚动、进度条与播放控制、
+       点赞/评论/AI 乐评入口、相似歌曲推荐（Item-CF 算法）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歌曲详情 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_song.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone lvmohan_phone--song">
+
+    <div class="lvmohan_statusbar lvmohan_statusbar--dark">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <header class="lvmohan_topbar lvmohan_topbar--dark" id="lvmohan_topbar">
+      <a class="lvmohan_topbar__action" href="index.html" title="返回">
+        <span data-lvmohan-icon="back"></span>
+      </a>
+      <span class="lvmohan_topbar__title" id="lvmohan_sd_title">正在播放</span>
+      <span class="lvmohan_topbar__action" id="lvmohan_sd_share" title="分享">
+        <span data-lvmohan-icon="share"></span>
+      </span>
+    </header>
+
+    <main class="lvmohan_main lvmohan_main--song" id="lvmohan_main">
+
+      <!-- 唱片 -->
+      <section class="lvmohan_sd-disc">
+        <div class="lvmohan_sd-disc__ring" id="lvmohan_sd_ring">
+          <img class="lvmohan_sd-disc__cover" id="lvmohan_sd_cover" alt="" />
+        </div>
+        <h1 class="lvmohan_sd-name" id="lvmohan_sd_name">加载中…</h1>
+        <div class="lvmohan_sd-artist">
+          <span id="lvmohan_sd_artist"></span>
+          <span class="lvmohan_sd-dot">·</span>
+          <span id="lvmohan_sd_album"></span>
+        </div>
+      </section>
+
+      <!-- 歌词 -->
+      <section class="lvmohan_sd-lyric" id="lvmohan_sd_lyric">
+        <div class="lvmohan_sd-lyric__inner" id="lvmohan_sd_lyric_inner">
+          <div class="lvmohan_sd-lyric__line">歌词加载中…</div>
+        </div>
+      </section>
+
+      <!-- 进度 -->
+      <section class="lvmohan_sd-progress">
+        <div class="lvmohan_sd-progress__bar" id="lvmohan_sd_bar">
+          <span class="lvmohan_sd-progress__played" id="lvmohan_sd_played"></span>
+          <span class="lvmohan_sd-progress__dot" id="lvmohan_sd_dot"></span>
+        </div>
+        <div class="lvmohan_sd-progress__time">
+          <span id="lvmohan_sd_current">0:00</span>
+          <span id="lvmohan_sd_duration">0:00</span>
+        </div>
+      </section>
+
+      <!-- 控制 -->
+      <section class="lvmohan_sd-controls">
+        <button class="lvmohan_sd-controls__side" id="lvmohan_sd_mode" title="播放模式">
+          <span data-lvmohan-icon="loop"></span>
+        </button>
+        <button class="lvmohan_sd-controls__side" id="lvmohan_sd_prev" title="上一首">
+          <span data-lvmohan-icon="prev"></span>
+        </button>
+        <button class="lvmohan_sd-controls__play" id="lvmohan_sd_play" title="播放/暂停">
+          <span data-lvmohan-icon="play"></span>
+        </button>
+        <button class="lvmohan_sd-controls__side" id="lvmohan_sd_next" title="下一首">
+          <span data-lvmohan-icon="next"></span>
+        </button>
+        <button class="lvmohan_sd-controls__side" id="lvmohan_sd_list" title="播放列表">
+          <span data-lvmohan-icon="playlist"></span>
+        </button>
+      </section>
+
+      <!-- 操作 -->
+      <section class="lvmohan_sd-actions">
+        <button class="lvmohan_sd-action" id="lvmohan_sd_like">
+          <span data-lvmohan-icon="heart"></span>
+          <span id="lvmohan_sd_like_text">点赞</span>
+        </button>
+        <button class="lvmohan_sd-action" id="lvmohan_sd_comment_jump">
+          <span data-lvmohan-icon="comment"></span>
+          <span id="lvmohan_sd_comment_count">0</span>
+        </button>
+        <button class="lvmohan_sd-action" id="lvmohan_sd_ai">
+          <span data-lvmohan-icon="robot"></span>
+          <span>AI 乐评</span>
+        </button>
+        <button class="lvmohan_sd-action" id="lvmohan_sd_more">
+          <span data-lvmohan-icon="more"></span>
+          <span>更多</span>
+        </button>
+      </section>
+
+      <!-- 相似歌曲 -->
+      <section class="lvmohan_sd-section">
+        <div class="lvmohan_section__head">
+          <h2 class="lvmohan_section__title">相似歌曲</h2>
+          <span class="lvmohan_sd-algo">Item-CF + 同分类 + 同歌手</span>
+        </div>
+        <div id="lvmohan_sd_similar"></div>
+      </section>
+
+      <!-- 评论 -->
+      <section class="lvmohan_sd-section" id="lvmohan_sd_comments">
+        <div class="lvmohan_section__head">
+          <h2 class="lvmohan_section__title">听友评论</h2>
+          <span class="lvmohan_sd-algo" id="lvmohan_sd_comment_total"></span>
+        </div>
+        <div class="lvmohan_sd-comment-form">
+          <input class="lvmohan_input" id="lvmohan_sd_comment_input" maxlength="200" placeholder="说点什么吧…" />
+          <button class="lvmohan_btn" id="lvmohan_sd_comment_send">发送</button>
+        </div>
+        <div id="lvmohan_sd_comment_list"></div>
+      </section>
+
+    </main>
+
+    <div class="lvmohan_mini" data-lvmohan-mini></div>
+    <nav class="lvmohan_tabbar" data-lvmohan-tabbar></nav>
+
+    <!-- AI 乐评弹层 -->
+    <div class="lvmohan_mask" id="lvmohan_sd_ai_mask">
+      <div class="lvmohan_sheet">
+        <div class="lvmohan_sheet__title">AI 乐评</div>
+        <p class="lvmohan_sd-ai-text" id="lvmohan_sd_ai_text">正在请 AI 听这首歌…</p>
+        <div class="lvmohan_sd-ai-foot">
+          <span id="lvmohan_sd_ai_meta"></span>
+          <button class="lvmohan_btn lvmohan_btn--ghost" id="lvmohan_sd_ai_close">收起</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_song_detail.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+/**
+ * 姓名：【吕墨涵】 | 学号：【24005240119】
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：搜索页样式（输入框、搜索历史标签、热搜榜、快捷入口、结果分组与高亮）
+ */
+
+.lvmohan_searchbar--input {
+  padding: 0 10px 0 12px;
+  background: #f2f2f5;
+}
+
+.lvmohan_searchbar__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 13px;
+  color: var(--lvmohan_text);
+  background: transparent;
+}
+
+.lvmohan_searchbar__clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  color: #fff;
+  background: #c9c9cf;
+  border-radius: 50%;
+}
+
+.lvmohan_searchbar__clear--show {
+  display: flex;
+}
+
+.lvmohan_search-cancel {
+  flex: none;
+  padding-left: 4px;
+  font-size: 13.5px;
+  color: var(--lvmohan_text_sub);
+}
+
+.lvmohan_search-block {
+  padding: 16px 14px 4px;
+}
+
+.lvmohan_search-block__action {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: var(--lvmohan_text_light);
+}
+
+.lvmohan_search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lvmohan_search-tag {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: var(--lvmohan_text_sub);
+  background: #fff;
+  border-radius: 14px;
+  transition: all 0.25s var(--lvmohan_ease);
+}
+
+.lvmohan_search-tag:hover {
+  color: var(--lvmohan_red);
+  background: rgba(194, 12, 12, 0.06);
+}
+
+.lvmohan_search-empty-tip {
+  font-size: 12px;
+  color: var(--lvmohan_text_light);
+}
+
+/* 热搜榜 */
+.lvmohan_search-hot {
+  padding: 2px 0;
+}
+
+.lvmohan_search-hot__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.lvmohan_search-hot__no {
+  width: 20px;
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lvmohan_text_light);
+  text-align: center;
+}
+
+.lvmohan_search-hot__item:nth-child(-n + 3) .lvmohan_search-hot__no {
+  color: var(--lvmohan_red);
+}
+
+.lvmohan_search-hot__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_search-hot__meta {
+  flex: none;
+  font-size: 11px;
+  color: var(--lvmohan_text_light);
+}
+
+/* 快捷入口 */
+.lvmohan_search-quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lvmohan_search-quick__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  font-size: 11.5px;
+  color: var(--lvmohan_text_sub);
+  background: #fff;
+  border-radius: var(--lvmohan_radius_sm);
+  transition: color 0.25s var(--lvmohan_ease), transform 0.25s var(--lvmohan_ease);
+}
+
+.lvmohan_search-quick__item .lvmohan_icon {
+  font-size: 20px;
+  color: var(--lvmohan_red);
+}
+
+.lvmohan_search-quick__item:hover {
+  color: var(--lvmohan_red);
+  transform: translateY(-2px);
+}
+
+/* 结果 */
+.lvmohan_search-result {
+  display: none;
+  padding-bottom: 10px;
+}
+
+.lvmohan_search-result--show {
+  display: block;
+}
+
+.lvmohan_search-group__title {
+  padding: 16px 14px 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lvmohan_search-group__title span {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--lvmohan_text_light);
+}
+
+.lvmohan_search-mark {
+  color: var(--lvmohan_red);
+  background: rgba(236, 65, 65, 0.12);
+  border-radius: 3px;
+}
+
+.lvmohan_search-pl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+}
+
+.lvmohan_search-pl img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.lvmohan_search-pl__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvmohan_search-pl__name {
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_search-pl__meta {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--lvmohan_text_light);
+}
+
+.lvmohan_search-artist {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+}
+
+.lvmohan_search-artist img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.lvmohan_search-artist__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvmohan_search-artist__name {
+  font-size: 14px;
+}
+
+.lvmohan_search-artist__meta {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--lvmohan_text_light);
+}

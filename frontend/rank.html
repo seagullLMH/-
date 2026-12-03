@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：排行榜页，还原 App 榜单：热歌榜 / 新歌榜 / 最爱榜，并展示后端热度衰减算法榜单
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>排行榜 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_rank.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone">
+
+    <div class="lvmohan_statusbar">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <header class="lvmohan_topbar lvmohan_topbar--fixed" id="lvmohan_topbar">
+      <span class="lvmohan_topbar__title">排行榜</span>
+      <a class="lvmohan_topbar__action" href="search.html" title="搜索">
+        <span data-lvmohan-icon="search"></span>
+      </a>
+    </header>
+
+    <main class="lvmohan_main" id="lvmohan_main">
+
+      <!-- 榜单切换 -->
+      <div class="lvmohan_rank-tabs" id="lvmohan_rank_tabs">
+        <button class="lvmohan_rank-tab lvmohan_rank-tab--active" data-lvmohan-rank="hot">热歌榜</button>
+        <button class="lvmohan_rank-tab" data-lvmohan-rank="new">新歌榜</button>
+        <button class="lvmohan_rank-tab" data-lvmohan-rank="like">最爱榜</button>
+        <button class="lvmohan_rank-tab" data-lvmohan-rank="algo">热度榜</button>
+      </div>
+
+      <!-- 榜单头部 -->
+      <section class="lvmohan_rank-hero" id="lvmohan_rank_hero">
+        <div class="lvmohan_rank-hero__badge">
+          <span data-lvmohan-icon="rank"></span>
+        </div>
+        <div class="lvmohan_rank-hero__main">
+          <h1 class="lvmohan_rank-hero__title" id="lvmohan_rank_title">热歌榜</h1>
+          <p class="lvmohan_rank-hero__sub" id="lvmohan_rank_sub">每小时更新 · 按播放量排序</p>
+        </div>
+        <button class="lvmohan_rank-hero__play" id="lvmohan_rank_playall">
+          <span data-lvmohan-icon="play"></span>
+        </button>
+      </section>
+
+      <!-- 算法说明 -->
+      <p class="lvmohan_rank-algo" id="lvmohan_rank_algo"></p>
+
+      <!-- 榜单列表 -->
+      <div class="lvmohan_rank-list" id="lvmohan_rank_list"></div>
+
+    </main>
+
+    <div class="lvmohan_mini" data-lvmohan-mini></div>
+    <nav class="lvmohan_tabbar" data-lvmohan-tabbar></nav>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_rank.js"></script>
+</body>
+
+</html>

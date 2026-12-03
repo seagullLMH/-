@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：搜索页，还原 App 搜索：搜索历史（localStorage）、热搜榜、快捷入口、聚合结果与关键词高亮
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜索 | 网易云音乐</title>
+  <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_search.css" />
+</head>
+
+<body>
+  <div class="lvmohan_phone">
+
+    <div class="lvmohan_statusbar">
+      <span data-lvmohan-clock>9:41</span>
+      <span>5G</span>
+    </div>
+
+    <header class="lvmohan_topbar lvmohan_topbar--plain">
+      <div class="lvmohan_searchbar lvmohan_searchbar--input">
+        <span data-lvmohan-icon="search"></span>
+        <input class="lvmohan_searchbar__input" id="lvmohan_search_input" placeholder="搜索歌曲、歌手、歌单" autofocus />
+        <button class="lvmohan_searchbar__clear" id="lvmohan_search_clear" title="清空">
+          <span data-lvmohan-icon="close"></span>
+        </button>
+      </div>
+      <button class="lvmohan_search-cancel" id="lvmohan_search_cancel">取消</button>
+    </header>
+
+    <main class="lvmohan_main" id="lvmohan_main">
+
+      <!-- 默认页：历史 + 热搜 + 快捷入口 -->
+      <div id="lvmohan_search_default">
+
+        <section class="lvmohan_search-block" id="lvmohan_search_history_block">
+          <div class="lvmohan_section__head">
+            <h2 class="lvmohan_section__title">搜索历史</h2>
+            <button class="lvmohan_search-block__action" id="lvmohan_search_history_clear">
+              <span data-lvmohan-icon="trash"></span>
+            </button>
+          </div>
+          <div class="lvmohan_search-tags" id="lvmohan_search_history"></div>
+        </section>
+
+        <section class="lvmohan_search-block">
+          <div class="lvmohan_section__head">
+            <h2 class="lvmohan_section__title">热搜榜</h2>
+            <span class="lvmohan_sd-algo">按热度衰减算法排序</span>
+          </div>
+          <div id="lvmohan_search_hot"></div>
+        </section>
+
+        <section class="lvmohan_search-block">
+          <h2 class="lvmohan_section__title">快捷入口</h2>
+          <div class="lvmohan_search-quick">
+            <a class="lvmohan_search-quick__item" href="rank.html">
+              <span data-lvmohan-icon="rank"></span><span>排行榜</span>
+            </a>
+            <a class="lvmohan_search-quick__item" href="playlist.html">
+              <span data-lvmohan-icon="playlist"></span><span>歌单广场</span>
+            </a>
+            <a class="lvmohan_search-quick__item" href="ai.html">
+              <span data-lvmohan-icon="robot"></span><span>AI 找歌</span>
+            </a>
+            <a class="lvmohan_search-quick__item" href="recommend.html">
+              <span data-lvmohan-icon="sparkle"></span><span>每日推荐</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 结果页 -->
+      <div id="lvmohan_search_result" class="lvmohan_search-result"></div>
+
+    </main>
+
+    <div class="lvmohan_mini" data-lvmohan-mini></div>
+
+  </div>
+
+  <script src="js/lvmohan_icon.js"></script>
+  <script src="js/lvmohan_request.js"></script>
+  <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_search.js"></script>
+</body>
+
+</html>
