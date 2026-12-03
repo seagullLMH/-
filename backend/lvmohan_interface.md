@@ -251,3 +251,275 @@ GET http://localhost:9119/api/lvmohan/songs?lvmohan_page=1&lvmohan_page_size=3
 ```
 
 - 修改时间：2026-11-30 15:10
+
+---
+
+## 3. 每日推荐（推荐算法）
+
+- 接口路径：`/api/lvmohan/recommend/daily`
+- HTTP 方法：`GET`
+- 请求参数：
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| lvmohan_limit | query | number | 否 | 返回条数，默认 10，上限 30 |
+| Authorization | header | string | 否 | `Bearer {token}`；未登录则以热度兜底 |
+
+- 请求示例：
+
+```http
+GET http://localhost:9119/api/lvmohan/recommend/daily?lvmohan_limit=10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+```
+
+- 响应格式（含 JSON 示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "根据你的听歌口味生成推荐",
+  "data": {
+    "lvmohan_cold_start": false,
+    "lvmohan_algorithm": "混合推荐：内容相似度 0.5 + 物品协同过滤 0.35 + 热度衰减 0.15",
+    "lvmohan_taste": { "摇滚": 0.999, "独立": 1, "治愈": 0.189 },
+    "lvmohan_total": 1,
+    "lvmohan_list": [
+      {
+        "id": 8,
+        "name": "逆风奔跑",
+        "artistName": "江迟",
+        "cover": "/images/covers/lvmohan_cover_08.jpg",
+        "category": "摇滚",
+        "lvmohan_score": 0.5833,
+        "lvmohan_reason": "你常听「摇滚」，为你推荐同类",
+        "lvmohan_detail": { "lvmohan_content": 0.999, "lvmohan_collaborative": 0, "lvmohan_hot": 0.5591 }
+      }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-03 14:05
+
+---
+
+## 9. 推荐类接口补充 audioUrl 字段（修改说明）
+
+- 接口路径：`/api/lvmohan/recommend/daily`、`/api/lvmohan/recommend/similar/:lvmohan_id`、`/api/lvmohan/recommend/hot`
+- HTTP 方法：`GET`（接口本身未变，仅补充响应字段）
+- 请求参数：与原第 3、4、5 条完全一致，无需改动调用方式
+- 修改内容：`lvmohan_list` 中每个歌曲对象新增 `audioUrl`（音频地址），前端可直接用于播放器播放
+- 响应格式（含 JSON 示例，节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "根据你的听歌口味生成推荐",
+  "data": {
+    "lvmohan_cold_start": false,
+    "lvmohan_algorithm": "混合推荐：内容相似度 0.5 + 物品协同过滤 0.35 + 热度衰减 0.15",
+    "lvmohan_taste": { "摇滚": 0.999, "独立": 1 },
+    "lvmohan_total": 1,
+    "lvmohan_list": [
+      {
+        "id": 8,
+        "name": "逆风奔跑",
+        "artistName": "江迟",
+        "cover": "/images/covers/lvmohan_cover_08.jpg",
+        "audioUrl": "/audio/lvmohan_song_08.wav",
+        "duration": 245,
+        "category": "摇滚",
+        "lvmohan_score": 0.5833,
+        "lvmohan_reason": "你常听「摇滚」，为你推荐同类",
+        "lvmohan_detail": { "lvmohan_content": 0.999, "lvmohan_collaborative": 0, "lvmohan_hot": 0.5591 }
+      }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-03 17:20
+
+---
+
+## 4. 相似歌曲（Item-CF）
+
+- 接口路径：`/api/lvmohan/recommend/similar/:lvmohan_id`
+- HTTP 方法：`GET`
+- 请求参数：
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| lvmohan_id | path | number | 是 | 基准歌曲 id |
+| lvmohan_limit | query | number | 否 | 返回条数，默认 6，上限 20 |
+
+- 请求示例：
+
+```http
+GET http://localhost:9119/api/lvmohan/recommend/similar/5?lvmohan_limit=6
+```
+
+- 响应格式（含 JSON 示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "获取相似歌曲成功",
+  "data": {
+    "lvmohan_algorithm": "Item-CF 共现相似度 0.5 + 同分类 0.3 + 同歌手 0.2",
+    "lvmohan_total": 1,
+    "lvmohan_list": [
+      { "id": 3, "name": "晚风与你", "artistName": "林晚风", "category": "民谣", "lvmohan_score": 0.5, "lvmohan_reason": "听众重合度高" }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-03 14:05
+
+---
+
+## 5. 热度榜（热度 + 时间衰减）
+
+- 接口路径：`/api/lvmohan/recommend/hot`
+- HTTP 方法：`GET`
+- 请求参数：
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| lvmohan_limit | query | number | 否 | 返回条数，默认 10，上限 50 |
+
+- 请求示例：
+
+```http
+GET http://localhost:9119/api/lvmohan/recommend/hot?lvmohan_limit=10
+```
+
+- 响应格式（含 JSON 示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "获取热度榜成功",
+  "data": {
+    "lvmohan_algorithm": "(播放量 + 5×点赞量) × e^(-λt)，半衰期 30 天",
+    "lvmohan_total": 1,
+    "lvmohan_list": [
+      { "id": 5, "name": "山海邮局", "artistName": "苏念", "playCount": 1874200, "lvmohan_hot_score": 507432.37 }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-03 14:05
+
+---
+
+## 6. AI 服务状态
+
+- 接口路径：`/api/lvmohan/ai/status`
+- HTTP 方法：`GET`
+- 请求参数：无
+- 请求示例：
+
+```http
+GET http://localhost:9119/api/lvmohan/ai/status
+```
+
+- 响应格式（含 JSON 示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "获取 AI 服务状态成功",
+  "data": {
+    "lvmohan_configured": true,
+    "lvmohan_model": "deepseek-chat",
+    "lvmohan_features": ["ai_review", "ai_search"]
+  }
+}
+```
+
+- 修改时间：2026-12-03 14:05
+
+---
+
+## 7. AI 乐评（LLM）
+
+- 接口路径：`/api/lvmohan/ai/review`
+- HTTP 方法：`POST`
+- 请求参数（JSON Body）：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| lvmohan_song_id | number | 是 | 歌曲 id |
+
+- 请求示例：
+
+```json
+{ "lvmohan_song_id": 5 }
+```
+
+- 响应格式（含 JSON 示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "AI 乐评生成成功",
+  "data": {
+    "lvmohan_song_id": 5,
+    "lvmohan_song_name": "山海邮局",
+    "lvmohan_source": "llm",
+    "lvmohan_model": "deepseek-chat",
+    "lvmohan_review": "《山海邮局》的前奏像一封没寄出的信……"
+  }
+}
+```
+
+> `lvmohan_source` 为 `llm` 表示真实调用大模型；为 `local` 表示未配置 `LLM_API_KEY`，已自动降级为本地模板文案（接口始终可用）。
+
+- 修改时间：2026-12-03 14:05
+
+---
+
+## 8. AI 找歌（搜索意图识别）
+
+- 接口路径：`/api/lvmohan/ai/search`
+- HTTP 方法：`POST`
+- 请求参数（JSON Body）：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| lvmohan_keyword | string | 是 | 用户自然语言输入，如「下雨天适合听的安静的歌」 |
+
+- 请求示例：
+
+```json
+{ "lvmohan_keyword": "下雨天适合听的安静的歌" }
+```
+
+- 响应格式（含 JSON 示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "已理解你的需求",
+  "data": {
+    "lvmohan_keyword": "下雨天适合听的安静的歌",
+    "lvmohan_source": "llm",
+    "lvmohan_model": "deepseek-chat",
+    "lvmohan_intent": {
+      "lvmohan_category": "治愈",
+      "lvmohan_keywords": ["雨天", "安静"],
+      "lvmohan_mood": "平静略带忧郁",
+      "lvmohan_reason": "用户想要舒缓安静的歌曲"
+    },
+    "lvmohan_total": 3,
+    "lvmohan_list": [
+      { "lvmohan_id": 11, "lvmohan_name": "月光渡口", "lvmohan_artist_name": "叶栖", "lvmohan_category": "治愈" }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-03 14:05

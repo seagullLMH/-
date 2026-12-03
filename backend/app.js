@@ -12,6 +12,8 @@ const lvmohan_database_route = require('./routes/lvmohan_database_route');
 const lvmohan_song_route = require('./routes/lvmohan_song_route');
 const lvmohan_playlist_route = require('./routes/lvmohan_playlist_route');
 const lvmohan_admin_route = require('./routes/lvmohan_admin_route');
+const lvmohan_recommend_route = require('./routes/lvmohan_recommend_route');
+const lvmohan_ai_route = require('./routes/lvmohan_ai_route');
 const {
   lvmohan_artist_router,
   lvmohan_banner_router,
@@ -48,6 +50,8 @@ lvmohan_app.use('/api/lvmohan/comments', lvmohan_comment_router);
 lvmohan_app.use('/api/lvmohan/actions', lvmohan_action_router);
 lvmohan_app.use('/api/lvmohan/auth', lvmohan_auth_router);
 lvmohan_app.use('/api/lvmohan/admin', lvmohan_admin_route);
+lvmohan_app.use('/api/lvmohan/recommend', lvmohan_recommend_route);
+lvmohan_app.use('/api/lvmohan/ai', lvmohan_ai_route);
 
 // 未匹配的接口
 lvmohan_app.use('/api', function (req, res) {
