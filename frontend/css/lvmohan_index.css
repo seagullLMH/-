@@ -1,105 +1,121 @@
 /**
  * 姓名：【吕墨涵】 | 学号：【24005240119】
- * 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
- * 说明：首页导航专用样式
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：首页（发现页）样式：金刚区、热歌榜卡片、声波画布、页脚
  */
 
-.lvmohan_nav_grid {
+/* 金刚区 */
+.lvmohan_quick {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 16px 10px 4px;
 }
 
-.lvmohan_nav_card {
-  position: relative;
+.lvmohan_quick__item {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px;
-  overflow: hidden;
-  background: linear-gradient(160deg, rgba(24, 35, 60, 0.86), rgba(13, 20, 36, 0.86));
-  border: 1px solid var(--lvmohan-border);
-  border-radius: 18px;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--lvmohan_text_sub);
+  transition: color 0.25s var(--lvmohan_ease), transform 0.25s var(--lvmohan_ease);
 }
 
-.lvmohan_nav_card::after {
-  content: "";
-  position: absolute;
-  top: -60%;
-  right: -30%;
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(circle, rgba(78, 168, 255, 0.22), transparent 68%);
-  opacity: 0;
-  transition: opacity 0.25s ease;
+.lvmohan_quick__item:hover {
+  color: var(--lvmohan_red);
+  transform: translateY(-2px);
 }
 
-.lvmohan_nav_card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(78, 168, 255, 0.55);
-  box-shadow: 0 22px 46px rgba(4, 10, 26, 0.6);
-}
-
-.lvmohan_nav_card:hover::after {
-  opacity: 1;
-}
-
-.lvmohan_nav_icon {
+.lvmohan_quick__icon {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 46px;
   height: 46px;
-  color: #06121f;
-  background: linear-gradient(135deg, var(--lvmohan-accent), var(--lvmohan-accent-2));
-  border-radius: 12px;
+  font-size: 23px;
+  color: var(--lvmohan_red);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(194, 12, 12, 0.12);
+  transition: box-shadow 0.25s var(--lvmohan_ease);
 }
 
-.lvmohan_nav_icon svg {
-  width: 24px;
-  height: 24px;
+.lvmohan_quick__item:hover .lvmohan_quick__icon {
+  box-shadow: 0 8px 18px rgba(194, 12, 12, 0.22);
 }
 
-.lvmohan_nav_name {
-  font-size: 18px;
-  font-weight: 600;
+/* 热歌榜卡片 */
+.lvmohan_hotcard {
+  position: relative;
+  overflow: hidden;
+  background: var(--lvmohan_card);
+  border-radius: var(--lvmohan_radius);
+  box-shadow: var(--lvmohan_shadow);
 }
 
-.lvmohan_nav_desc {
-  font-size: 13.5px;
-  color: var(--lvmohan-text-dim);
-  min-height: 44px;
+.lvmohan_wave {
+  display: block;
+  width: 100%;
+  height: 46px;
+  background: linear-gradient(120deg, #c20c0c 0%, #ec4141 60%, #ff8a65 100%);
 }
 
-.lvmohan_nav_footer {
+.lvmohan_hotcard__list {
+  padding: 4px 0 6px;
+}
+
+.lvmohan_hotcard__list .lvmohan_songrow {
+  padding: 8px 14px;
+}
+
+.lvmohan_hotcard__list .lvmohan_songrow__index {
+  font-weight: 700;
+  color: var(--lvmohan_red);
+}
+
+.lvmohan_hotcard__list .lvmohan_songrow__cover {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.lvmohan_hotcard__list .lvmohan_songrow__op {
+  font-size: 16px;
+}
+
+/* 页脚 */
+.lvmohan_index_footer {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 14px;
-  font-size: 13px;
-  color: var(--lvmohan-accent);
-  border-top: 1px dashed rgba(120, 170, 255, 0.22);
+  gap: 2px;
+  padding: 22px 0 26px;
+  font-size: 11px;
+  color: var(--lvmohan_text_light);
 }
 
-.lvmohan_nav_path {
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 12px;
-  color: var(--lvmohan-text-dim);
+/* 滚动后顶部栏加重阴影 */
+.lvmohan_topbar--scrolled {
+  box-shadow: 0 2px 10px rgba(120, 0, 0, 0.25);
 }
 
-.lvmohan_nav_tag {
-  padding: 2px 10px;
-  font-size: 12px;
-  color: var(--lvmohan-ok);
-  background: rgba(51, 214, 159, 0.12);
-  border: 1px solid rgba(51, 214, 159, 0.34);
-  border-radius: 999px;
+/* 页脚快捷链接 */
+.lvmohan_index_links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  margin-bottom: 8px;
 }
 
-.lvmohan_canvas_hint {
-  margin-top: 28px;
-  text-align: center;
-  font-size: 12.5px;
-  color: rgba(147, 164, 196, 0.72);
+.lvmohan_index_links a {
+  font-size: 11.5px;
+  color: var(--lvmohan_text_sub);
+  transition: color 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_index_links a:hover {
+  color: var(--lvmohan_red);
 }
