@@ -50,11 +50,29 @@
 | 页面 | 文件 | 说明 |
 | --- | --- | --- |
 | 后台登录 | `admin/login.html` | 管理员鉴权，未登录访问管理接口被拦截 |
+| 管理员注册 | `admin/register.html` | 账号/显示名称/密码/确认密码，前端校验 + bcrypt 入库 |
 | 数据看板 | `admin/index.html` | 统计卡片、近 7 日播放折线图、分类饼图、Top10、最新评论 |
 | 歌曲管理 | `admin/songs.html` | 增删改查 + 搜索 + 分页 |
 | 歌单管理 | `admin/playlists.html` | 增删改查 + 搜索 + 分页 + 歌单曲目编排 |
 | 用户管理 | `admin/users.html` | 增删改查 + 搜索 + 分页 + 重置密码 + 启用禁用 |
 | 评论管理 | `admin/comments.html` | 搜索 + 分页 + 审核状态切换 + 删除 |
+
+### 参考图与实现图对照
+
+参考图取自网易云音乐 App，实现图为本项目在 520px 手机视口下的实际运行截图，
+全部存放于 `docs/screenshots/`（含逐张说明）。
+
+| 首页（参考） | 首页（实现） |
+| --- | --- |
+| ![参考](docs/screenshots/ref-01-home-cards.jpg) | ![实现](docs/screenshots/impl-01-home.png) |
+
+| 搜索（参考） | 搜索（实现） |
+| --- | --- |
+| ![参考](docs/screenshots/ref-05-search.jpg) | ![实现](docs/screenshots/impl-03-search.png) |
+
+还原范围说明：**首页按参考图 1:1 校准**（卡片尺寸、间距、字号、行高、播放条）；
+搜索页对齐参考图的五个快捷入口图标；其余页面按同风格高保真实现；
+后台管理为自建界面（网易云无对应可参考页面）。
 
 ## 四、算法与 LLM
 
@@ -173,8 +191,8 @@
 ├── start.bat                          # 一键启动后台
 ├── iconfont/                          # 图标工程（图标源、构建脚本、SVG/字体产物、预览页）
 ├── frontend/                          # 前端（由 express.static 托管）
-│   ├── index.html 等 12 个前台页面
-│   ├── admin/                         # 后台 6 个页面
+│   ├── index.html 等 13 个前台页面
+│   ├── admin/                         # 后台 7 个页面
 │   ├── css/                           # lvmohan_common.css + 各页面样式
 │   ├── js/                            # 公共层（icon/request/ui/player）+ 各页面脚本
 │   ├── fonts/                         # iconfont 图标字体与配套 CSS
