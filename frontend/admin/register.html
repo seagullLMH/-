@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕墨涵】 | 学号：【24005240119】
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  说明：后台管理员注册页（校验用户名长度与密码强度，注册成功直接写入 admin token 并进入数据看板）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台注册 | 网易云音乐模仿与制作</title>
+  <link rel="stylesheet" href="../fonts/lvmohan_iconfont.css" />
+  <link rel="stylesheet" href="../css/lvmohan_admin.css" />
+</head>
+
+<body class="lvmohan_admin-login">
+
+  <div class="lvmohan_admin-login__card">
+    <div class="lvmohan_admin-login__logo">
+      <span data-lvmohan-icon="note"></span>
+      <span>网易云音乐 · 后台注册</span>
+    </div>
+    <p class="lvmohan_admin-login__sub">吕墨涵 24005240119 · 高级网页设计 I 三级项目</p>
+
+    <form class="lvmohan_admin-login__form" id="lvmohan_admin_register_form">
+      <div class="lvmohan_admin__field">
+        <label for="lvmohan_admin_username">管理员账号</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_username" autocomplete="username"
+          placeholder="3-20 位字母、数字或下划线" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label for="lvmohan_admin_nickname">显示名称</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_nickname" placeholder="不填则与账号相同" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label for="lvmohan_admin_password">密码</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_password" type="password" autocomplete="new-password"
+          placeholder="不少于 6 位" />
+      </div>
+      <div class="lvmohan_admin__field">
+        <label for="lvmohan_admin_password2">确认密码</label>
+        <input class="lvmohan_admin__input" id="lvmohan_admin_password2" type="password" autocomplete="new-password"
+          placeholder="请再次输入密码" />
+      </div>
+      <div class="lvmohan_admin-login__error" id="lvmohan_admin_register_error"></div>
+      <button class="lvmohan_admin__btn lvmohan_admin-login__btn" id="lvmohan_admin_register_btn" type="submit">
+        注册并进入后台
+      </button>
+    </form>
+
+    <p class="lvmohan_admin-login__tip">
+      已有管理员账号？<a href="login.html" style="color:#c20c0c">返回登录</a><br />
+      普通用户请前往前台 <a href="../register.html" style="color:#c20c0c">用户注册</a>
+    </p>
+  </div>
+
+  <script src="../js/lvmohan_icon.js"></script>
+  <script src="../js/lvmohan_admin.js"></script>
+  <script src="../js/lvmohan_admin_register.js"></script>
+</body>
+
+</html>
