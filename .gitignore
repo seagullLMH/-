@@ -1,11 +1,26 @@
+# 依赖与凭据
 node_modules/
 .env
+.env.*
+!.env.example
+
+# 日志与系统文件
 *.log
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# 编辑器与开发工具配置（过程文件，不提交）
 .idea/
 .vscode/
 .workbuddy/
+.trae/
 .trae-html-share-packages/
 .screenshots/
+
+# 图标工程中间产物（源 SVG 与构建脚本仍提交）
+iconfont/_build/node_modules/
+iconfont/_build/out/
+iconfont/batches/
+iconfont/upload/
+iconfont/iconfont_download/
