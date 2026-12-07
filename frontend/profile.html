@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   姓名：【吕墨涵】 | 学号：【24005240119】
-  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  说明：我的页（个人中心），还原 App 我的：用户信息、互动统计、最近播放、我的收藏、设置与退出登录
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  说明：我的页（暗色版），还原 App 我的：用户行（头像/昵称/听歌识曲/设置）、黑胶 VIP 卡片、
+        快捷入口、最近播放、我喜欢的音乐、设置与退出登录；配色与首页同一套暗色令牌。
 -->
 <html lang="zh-CN">
 
@@ -12,6 +13,7 @@
   <title>我的 | 网易云音乐</title>
   <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
   <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_dark.css" />
   <link rel="stylesheet" href="css/lvmohan_profile.css" />
 </head>
 
@@ -28,11 +30,11 @@
       <!-- 用户信息 -->
       <section class="lvmohan_pf-head">
         <div class="lvmohan_pf-head__top">
-          <a class="lvmohan_pf-head__action" href="about.html" title="关于项目">
-            <span data-lvmohan-icon="info"></span>
+          <a class="lvmohan_pf-head__action" href="ai.html" title="听歌识曲">
+            <span data-lvmohan-icon="recognize"></span>
           </a>
-          <a class="lvmohan_pf-head__action" href="search.html" title="搜索">
-            <span data-lvmohan-icon="search"></span>
+          <a class="lvmohan_pf-head__action" href="about.html" title="关于项目">
+            <span data-lvmohan-icon="settings"></span>
           </a>
         </div>
 
@@ -59,6 +61,19 @@
             <span class="lvmohan_pf-stat__label">最近播放</span>
           </div>
         </div>
+      </section>
+
+      <!-- 黑胶 VIP 卡片 -->
+      <section class="lvmohan_pf-vip">
+        <div class="lvmohan_pf-vip__top">
+          <div class="lvmohan_pf-vip__title">
+            黑胶VIP<span class="lvmohan_pf-vip__dot">·</span>柒
+            <span class="lvmohan_pf-vip__arrow" data-lvmohan-icon="arrow"></span>
+          </div>
+          <a class="lvmohan_pf-vip__btn" href="recommend.html">会员中心</a>
+        </div>
+        <p class="lvmohan_pf-vip__sub">尊享超 20 项黑胶 VIP 特权</p>
+        <p class="lvmohan_pf-vip__promo">教师节特邀专享，<b>SVIP 1.9 元/月</b> 立享优惠</p>
       </section>
 
       <!-- 快捷入口 -->

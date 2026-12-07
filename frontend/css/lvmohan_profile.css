@@ -1,43 +1,42 @@
 /**
  * 姓名：【吕墨涵】 | 学号：【24005240119】
- * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：我的页样式（红色渐变头部、头像与统计、快捷入口、最近播放与设置列表）
+ * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：我的页样式（暗色版）。用户行、黑胶 VIP 卡片、快捷入口、最近播放/我喜欢的、设置列表。
  */
 
+/* ========== 用户行 ========== */
 .lvmohan_pf-head {
   position: relative;
-  padding: 10px 16px 18px;
-  color: #fff;
-  background: linear-gradient(160deg, #a80a0a 0%, #d8282c 48%, #f2705a 100%);
+  padding: 6px 16px 18px;
 }
 
 .lvmohan_pf-head__top {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 4px;
+  margin-bottom: 4px;
 }
 
 .lvmohan_pf-head__action {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  font-size: 18px;
-  color: rgba(255, 255, 255, 0.88);
+  width: 34px;
+  height: 34px;
+  font-size: 19px;
+  color: var(--lvmohan_d_text);
   border-radius: 50%;
   transition: background 0.2s var(--lvmohan_ease);
 }
 
 .lvmohan_pf-head__action:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .lvmohan_pf-user {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 2px;
 }
 
 .lvmohan_pf-avatar {
@@ -45,8 +44,8 @@
   width: 62px;
   height: 62px;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.24);
-  border: 2px solid rgba(255, 255, 255, 0.42);
+  background: #1e1d25;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
 }
 
@@ -56,19 +55,20 @@
 }
 
 .lvmohan_pf-nickname {
-  font-size: 18px;
-  font-weight: 700;
   overflow: hidden;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--lvmohan_d_text);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .lvmohan_pf-sign {
   margin-top: 5px;
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
   overflow: hidden;
+  font-size: 11.5px;
+  color: var(--lvmohan_d_dim);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -78,158 +78,213 @@
   height: 30px;
   padding: 0 16px;
   font-size: 12.5px;
-  color: #b40b0b;
-  background: #fff;
+  font-weight: 600;
+  color: var(--lvmohan_d_text);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 15px;
+  transition: all 0.2s var(--lvmohan_ease);
 }
 
+.lvmohan_pf-login:active {
+  transform: scale(0.95);
+}
+
+/* 已登录时隐藏「登录」按钮 */
 .lvmohan_pf-login--hide {
   display: none;
 }
 
+/* 统计 */
 .lvmohan_pf-stats {
   display: flex;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .lvmohan_pf-stat {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 5px;
 }
 
 .lvmohan_pf-stat__num {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
+  color: var(--lvmohan_d_text);
 }
 
 .lvmohan_pf-stat__label {
-  font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  color: var(--lvmohan_d_dim);
 }
 
-/* 快捷入口 */
+/* ========== 黑胶 VIP 卡片 ========== */
+.lvmohan_pf-vip {
+  position: relative;
+  margin: 0 16px 16px;
+  padding: 15px 16px 14px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3a2320 0%, #4a2a26 46%, #2a1a1d 100%);
+  border: 1px solid rgba(226, 160, 120, 0.18);
+  border-radius: 14px;
+}
+
+/* 卡片右上角的暖色光斑 */
+.lvmohan_pf-vip::after {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 140px;
+  height: 140px;
+  content: "";
+  background: radial-gradient(circle, rgba(240, 160, 110, 0.28) 0%, rgba(240, 160, 110, 0) 70%);
+  pointer-events: none;
+}
+
+.lvmohan_pf-vip__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lvmohan_pf-vip__title {
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #f6e3d4;
+}
+
+.lvmohan_pf-vip__dot {
+  margin: 0 1px;
+  color: rgba(246, 227, 212, 0.7);
+}
+
+.lvmohan_pf-vip__arrow {
+  margin-left: 3px;
+  font-size: 11px;
+  color: rgba(246, 227, 212, 0.5);
+}
+
+.lvmohan_pf-vip__btn {
+  height: 28px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #3a2320;
+  background: linear-gradient(135deg, #f7e2cf 0%, #e8c8a8 100%);
+  border-radius: 14px;
+}
+
+.lvmohan_pf-vip__sub {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  font-size: 11px;
+  color: rgba(246, 227, 212, 0.55);
+}
+
+.lvmohan_pf-vip__promo {
+  position: relative;
+  z-index: 2;
+  margin-top: 22px;
+  font-size: 11px;
+  color: rgba(246, 227, 212, 0.62);
+}
+
+.lvmohan_pf-vip__promo b {
+  color: #f6e3d4;
+}
+
+/* ========== 快捷入口 ========== */
 .lvmohan_pf-quick {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin: -10px 12px 0;
-  padding: 14px 4px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: var(--lvmohan_shadow);
+  gap: 8px;
+  margin: 0 16px 16px;
+  padding: 14px 6px;
+  background: var(--lvmohan_d_card);
+  border: 1px solid var(--lvmohan_d_line);
+  border-radius: 14px;
 }
 
 .lvmohan_pf-quick__item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 11px;
-  color: var(--lvmohan_text_sub);
+  color: var(--lvmohan_d_sub);
+  background: none;
   transition: color 0.2s var(--lvmohan_ease), transform 0.2s var(--lvmohan_ease);
 }
 
 .lvmohan_pf-quick__item .lvmohan_icon {
   font-size: 21px;
-  color: var(--lvmohan_red);
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_pf-quick__item:active {
+  transform: scale(0.94);
 }
 
 .lvmohan_pf-quick__item:hover {
-  color: var(--lvmohan_red);
-  transform: translateY(-2px);
+  color: var(--lvmohan_d_text);
 }
 
-/* 区块 */
+/* ========== 区块（最近播放 / 我喜欢的） ========== */
 .lvmohan_pf-section {
-  margin: 14px 12px 0;
-  padding: 14px;
-  background: #fff;
-  border-radius: var(--lvmohan_radius);
-  box-shadow: var(--lvmohan_shadow);
+  margin: 0 16px 16px;
+  padding: 14px 14px 8px;
+  background: var(--lvmohan_d_card);
+  border: 1px solid var(--lvmohan_d_line);
+  border-radius: 14px;
 }
 
 .lvmohan_pf-section .lvmohan_section__title {
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .lvmohan_pf-section__action {
   display: flex;
   align-items: center;
-  gap: 3px;
-  font-size: 11.5px;
-  color: var(--lvmohan_text_light);
+  gap: 4px;
+  font-size: 11px;
+  color: var(--lvmohan_d_dim);
 }
 
 .lvmohan_pf-section__more {
-  font-size: 11.5px;
-  color: var(--lvmohan_text_light);
-}
-
-.lvmohan_pf-song {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--lvmohan_border);
-  cursor: pointer;
-}
-
-.lvmohan_pf-song:last-child {
-  border-bottom: none;
-}
-
-.lvmohan_pf-song img {
-  width: 42px;
-  height: 42px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.lvmohan_pf-song__main {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-}
-
-.lvmohan_pf-song__name {
-  font-size: 13.5px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.lvmohan_pf-song__meta {
-  margin-top: 3px;
   font-size: 11px;
-  color: var(--lvmohan_text_light);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  color: var(--lvmohan_d_dim);
 }
 
-/* 设置列表 */
+/* ========== 设置列表 ========== */
 .lvmohan_pf-list {
-  margin: 14px 12px 0;
+  margin: 0 16px;
   overflow: hidden;
-  background: #fff;
-  border-radius: var(--lvmohan_radius);
-  box-shadow: var(--lvmohan_shadow);
+  background: var(--lvmohan_d_card);
+  border: 1px solid var(--lvmohan_d_line);
+  border-radius: 14px;
 }
 
 .lvmohan_pf-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   padding: 14px;
-  font-size: 14px;
-  color: var(--lvmohan_text);
+  font-size: 13.5px;
+  color: var(--lvmohan_d_text);
   text-align: left;
-  border-bottom: 1px solid var(--lvmohan_border);
+  background: none;
+  border-bottom: 1px solid var(--lvmohan_d_line);
   transition: background 0.2s var(--lvmohan_ease);
 }
 
@@ -238,31 +293,100 @@
 }
 
 .lvmohan_pf-item:hover {
-  background: #fafafc;
+  background: rgba(255, 255, 255, 0.04);
 }
 
-.lvmohan_pf-item .lvmohan_icon {
+.lvmohan_pf-item>.lvmohan_icon:first-child {
+  flex: none;
   font-size: 18px;
-  color: var(--lvmohan_text_sub);
+  color: var(--lvmohan_d_sub);
 }
 
 .lvmohan_pf-item__text {
   flex: 1;
+  min-width: 0;
 }
 
 .lvmohan_pf-item__arrow {
-  font-size: 14px !important;
-  color: var(--lvmohan_text_light) !important;
+  flex: none;
+  font-size: 12px;
+  color: #4a4a54;
 }
 
-.lvmohan_pf-item--danger .lvmohan_icon,
-.lvmohan_pf-item--danger .lvmohan_pf-item__text {
-  color: var(--lvmohan_red);
+.lvmohan_pf-item--danger {
+  color: var(--lvmohan_d_red);
+}
+
+.lvmohan_pf-item--danger>.lvmohan_icon:first-child {
+  color: var(--lvmohan_d_red);
 }
 
 .lvmohan_pf-foot {
-  padding: 22px 0 26px;
+  padding: 20px 0 26px;
   font-size: 10.5px;
-  color: var(--lvmohan_text_light);
+  color: #4a4a54;
   text-align: center;
+}
+
+/* 最近播放 / 我喜欢的：歌曲行（封面固定 44px，禁止撑开卡片） */
+.lvmohan_pf-song {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 0;
+  cursor: pointer;
+  border-bottom: 1px solid var(--lvmohan_d_line);
+  transition: background 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_pf-song:last-child {
+  border-bottom: none;
+}
+
+.lvmohan_pf-song:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lvmohan_pf-song img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  background: var(--lvmohan_d_card2);
+  border-radius: 9px;
+}
+
+.lvmohan_pf-song__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lvmohan_pf-song__name {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--lvmohan_d_text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_pf-song__meta {
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--lvmohan_d_sub);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 最近播放 / 我喜欢的列表内的歌曲行：去掉多余边距 */
+.lvmohan_pf-section .lvmohan_songrow {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.lvmohan_pf-section .lvmohan_songrow:last-child {
+  border-bottom: none;
 }
