@@ -239,6 +239,16 @@
   });
 
   document.addEventListener('click', function (lvmohan_event) {
+    var lvmohan_quickNode = lvmohan_event.target.closest('[data-lvmohan-quick]');
+    if (lvmohan_quickNode) {
+      lvmohan_event.preventDefault();
+      var lvmohan_quickWord = lvmohan_quickNode.getAttribute('data-lvmohan-quick');
+      lvmohan_el.input.value = lvmohan_quickWord;
+      lvmohan_addHistory(lvmohan_quickWord);
+      lvmohan_search(lvmohan_quickWord);
+      return;
+    }
+
     var lvmohan_wordNode = lvmohan_event.target.closest('[data-lvmohan-word]');
     if (lvmohan_wordNode) {
       var lvmohan_word = lvmohan_wordNode.getAttribute('data-lvmohan-word');
@@ -258,6 +268,12 @@
   });
 
   document.addEventListener('DOMContentLoaded', function () {
+    // 背景涟漪：点击/触摸时扩散的同心圆（Canvas 动画）
+    var lvmohan_bgCanvas = document.getElementById('lvmohan_search_canvas');
+    if (lvmohan_bgCanvas && window.lvmohan_canvas) {
+      window.lvmohan_canvas.ripple(lvmohan_bgCanvas, { lvmohan_color: '242, 59, 59' });
+    }
+
     lvmohan_renderHistory();
     lvmohan_renderHot();
     lvmohan_el.input.focus();

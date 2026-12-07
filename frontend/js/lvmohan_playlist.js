@@ -39,11 +39,15 @@
     window.lvmohan_api
       .request('/playlists/tags')
       .then(function (lvmohan_data) {
-        var lvmohan_html = '<button class="lvmohan_chip lvmohan_chip--active" data-lvmohan-tag="">全部</button>';
+        var lvmohan_html = '<button class="lvmohan_chip' +
+          (lvmohan_state.lvmohan_tag ? '' : ' lvmohan_chip--active') +
+          '" data-lvmohan-tag="">全部</button>';
         (lvmohan_data.lvmohan_list || []).forEach(function (lvmohan_tagItem) {
           if (!lvmohan_tagItem.lvmohan_name) return;
+          var lvmohan_active = lvmohan_tagItem.lvmohan_name === lvmohan_state.lvmohan_tag;
           lvmohan_html +=
-            '<button class="lvmohan_chip" data-lvmohan-tag="' +
+            '<button class="lvmohan_chip' + (lvmohan_active ? ' lvmohan_chip--active' : '') +
+            '" data-lvmohan-tag="' +
             window.lvmohan_ui.escape(lvmohan_tagItem.lvmohan_name) +
             '">' +
             window.lvmohan_ui.escape(lvmohan_tagItem.lvmohan_name) +
@@ -135,6 +139,20 @@
   document.addEventListener('DOMContentLoaded', function () {
     window.lvmohan_ui.renderTabbar('playlist');
     window.lvmohan_ui.watchScroll(lvmohan_main, document.getElementById('lvmohan_topbar'));
+
+    // 支持从搜索页「听书/曲风」入口带标签进入：playlist.html?lvmohan_tag=治愈
+    var lvmohan_presetTag = window.lvmohan_ui.qs('lvmohan_tag');
+    if (lvmohan_presetTag) lvmohan_state.lvmohan_tag = lvmohan_presetTag;
+
+    // 头图：流动极光（Canvas 动画，颜色取歌单主色调红/紫）
+    var lvmohan_heroCanvas = document.getElementById('lvmohan_pl_canvas');
+    if (lvmohan_heroCanvas && window.lvmohan_canvas) {
+      window.lvmohan_canvas.aurora(lvmohan_heroCanvas, {
+        lvmohan_colors: ['#c20c0c', '#7a1fa2', '#2b6cff'],
+        lvmohan_count: 4
+      });
+    }
+
     lvmohan_loadTags();
     lvmohan_loadList(true);
   });

@@ -1,18 +1,20 @@
 /**
  * 姓名：【吕墨涵】 | 学号：【24005240119】
- * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：排行榜样式（榜单切换、榜单头部、名次徽标、榜单歌曲行）
+ * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：排行榜样式（暗色版）。含榜单切换、渐变头部、Top10 热度 Canvas 图、名次徽标。
  */
 
+/* 榜单切换：吸顶（背景不透明，避免滚动时下层头部透出） */
 .lvmohan_rank-tabs {
   position: sticky;
   top: 0;
   z-index: 20;
   display: flex;
-  gap: 18px;
-  padding: 8px 16px 6px;
+  gap: 20px;
+  padding: 6px 16px 8px;
   overflow-x: auto;
-  background: var(--lvmohan_bg);
+  background: #0e0d12;
+  scrollbar-width: none;
 }
 
 .lvmohan_rank-tabs::-webkit-scrollbar {
@@ -22,44 +24,60 @@
 .lvmohan_rank-tab {
   position: relative;
   flex: none;
-  padding: 6px 0 8px;
-  font-size: 14px;
-  color: var(--lvmohan_text_sub);
+  padding: 8px 0 9px;
+  font-size: 14.5px;
+  color: var(--lvmohan_d_sub);
   transition: color 0.25s var(--lvmohan_ease);
 }
 
 .lvmohan_rank-tab--active {
   font-weight: 700;
-  color: var(--lvmohan_text);
+  color: var(--lvmohan_d_text);
 }
 
 .lvmohan_rank-tab--active::after {
   position: absolute;
+  bottom: 2px;
   left: 50%;
-  bottom: 0;
   width: 18px;
   height: 3px;
   content: "";
-  background: var(--lvmohan_red);
+  background: var(--lvmohan_d_red);
   border-radius: 2px;
   transform: translateX(-50%);
 }
 
 /* 榜单头部 */
 .lvmohan_rank-hero {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 4px 14px 0;
+  margin: 8px 16px 0;
   padding: 18px 16px;
+  overflow: hidden;
   color: #fff;
-  background: linear-gradient(135deg, #b3121f 0%, #e0453f 52%, #f0845c 100%);
+  background: linear-gradient(135deg, #8d0a12 0%, #d5232f 52%, #f2705a 100%);
   border-radius: 16px;
-  box-shadow: 0 10px 26px rgba(194, 12, 12, 0.28);
+  box-shadow: 0 14px 32px rgba(190, 20, 35, 0.28);
+}
+
+/* 头部流光：缓慢扫过的斜向高光 */
+.lvmohan_rank-hero::after {
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 45%;
+  height: 220%;
+  content: "";
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: rotate(12deg);
+  animation: lvmohan_sheen 5.6s ease-in-out infinite;
 }
 
 .lvmohan_rank-hero__badge {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 52px;
@@ -68,6 +86,7 @@
   color: #fff;
   background: rgba(255, 255, 255, 0.18);
   border-radius: 14px;
+  backdrop-filter: blur(4px);
 }
 
 .lvmohan_rank-hero__main {
@@ -82,17 +101,18 @@
 }
 
 .lvmohan_rank-hero__sub {
-  margin-top: 4px;
+  margin-top: 5px;
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .lvmohan_rank-hero__play {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   font-size: 20px;
   color: #fff;
   background: rgba(255, 255, 255, 0.22);
@@ -101,20 +121,52 @@
 }
 
 .lvmohan_rank-hero__play:hover {
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.34);
   transform: scale(1.06);
 }
 
 .lvmohan_rank-algo {
-  margin: 10px 16px 2px;
+  margin: 12px 16px 2px;
   font-size: 11px;
-  line-height: 1.6;
-  color: var(--lvmohan_text_light);
+  line-height: 1.65;
+  color: var(--lvmohan_d_dim);
+}
+
+/* Top10 热度图 */
+.lvmohan_rank-chartbox {
+  margin: 10px 16px 4px;
+  padding: 12px 14px 8px;
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 14px;
+}
+
+.lvmohan_rank-chartbox__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.lvmohan_rank-chartbox__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_rank-chartbox__unit {
+  font-size: 10px;
+  color: var(--lvmohan_d_dim);
+}
+
+.lvmohan_rank-chart {
+  display: block;
+  width: 100%;
+  height: 84px;
 }
 
 /* 榜单列表 */
 .lvmohan_rank-list {
-  padding: 6px 0 10px;
+  padding: 8px 0 12px;
 }
 
 .lvmohan_rank-item {
@@ -127,54 +179,55 @@
 }
 
 .lvmohan_rank-item:hover {
-  background: rgba(0, 0, 0, 0.035);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .lvmohan_rank-item__no {
-  width: 24px;
   flex: none;
+  width: 24px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--lvmohan_text_light);
+  color: var(--lvmohan_d_dim);
   text-align: center;
 }
 
 .lvmohan_rank-item--top .lvmohan_rank-item__no {
-  color: var(--lvmohan_red);
+  color: var(--lvmohan_d_red);
 }
 
 .lvmohan_rank-item__cover {
+  flex: none;
   width: 46px;
   height: 46px;
-  flex: none;
   object-fit: cover;
-  background: #e6e6ea;
+  background: #1e1d25;
   border-radius: 8px;
 }
 
 .lvmohan_rank-item__main {
   display: flex;
-  flex-direction: column;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
 }
 
 .lvmohan_rank-item__name {
-  font-size: 14.5px;
   overflow: hidden;
+  font-size: 14.5px;
+  color: var(--lvmohan_d_text);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .lvmohan_rank-item--active .lvmohan_rank-item__name {
-  color: var(--lvmohan_red);
+  color: var(--lvmohan_d_red);
 }
 
 .lvmohan_rank-item__meta {
   margin-top: 3px;
-  font-size: 11.5px;
-  color: var(--lvmohan_text_light);
   overflow: hidden;
+  font-size: 11px;
+  color: var(--lvmohan_d_sub);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -182,5 +235,5 @@
 .lvmohan_rank-item__score {
   flex: none;
   font-size: 11px;
-  color: var(--lvmohan_red);
+  color: var(--lvmohan_d_red);
 }

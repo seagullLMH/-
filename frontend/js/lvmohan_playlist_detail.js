@@ -179,6 +179,16 @@
   document.addEventListener('DOMContentLoaded', function () {
     window.lvmohan_ui.renderTabbar('playlist');
     window.lvmohan_ui.watchScroll(lvmohan_el.main, document.getElementById('lvmohan_topbar'));
+
+    // 头图极光：与封面模糊层叠加，形成缓慢流动的光晕
+    var lvmohan_pdCanvas = document.getElementById('lvmohan_pd_canvas');
+    if (lvmohan_pdCanvas && window.lvmohan_canvas) {
+      window.lvmohan_canvas.aurora(lvmohan_pdCanvas, {
+        lvmohan_colors: ['#c20c0c', '#8a2be2', '#1f6feb'],
+        lvmohan_count: 4
+      });
+    }
+
     window.lvmohan_player.on(function (lvmohan_state) {
       var lvmohan_song = lvmohan_state.list[lvmohan_state.index];
       var lvmohan_now_id = lvmohan_song ? String(lvmohan_song.lvmohan_id) : '';

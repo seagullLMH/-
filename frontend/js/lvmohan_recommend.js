@@ -124,6 +124,16 @@
     var lvmohan_now = new Date();
     lvmohan_el.day.textContent = lvmohan_now.getDate() < 10 ? '0' + lvmohan_now.getDate() : String(lvmohan_now.getDate());
     lvmohan_el.month.textContent = lvmohan_now.getMonth() + 1 + '月';
+
+    // 头部极光：随日期变化的暖色光晕
+    var lvmohan_heroCanvas = document.getElementById('lvmohan_rec_canvas');
+    if (lvmohan_heroCanvas && window.lvmohan_canvas) {
+      window.lvmohan_canvas.aurora(lvmohan_heroCanvas, {
+        lvmohan_colors: ['#f23b3b', '#b02a8f', '#2b6cff'],
+        lvmohan_count: 5
+      });
+    }
+
     lvmohan_ui.renderTabbar('index');
     lvmohan_load();
   });

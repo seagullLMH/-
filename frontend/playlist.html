@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   姓名：【吕墨涵】 | 学号：【24005240119】
-  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  说明：歌单广场页，还原 App 歌单分类浏览：标签筛选、双列歌单卡片、滚动加载更多
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  说明：歌单广场页（暗色版）。还原 App 歌单分类浏览：大标题、标签筛选、双列歌单卡片、
+        滚动到底自动加载更多；配色与首页同一套暗色令牌（lvmohan_dark.css）。
 -->
 <html lang="zh-CN">
 
@@ -12,6 +13,7 @@
   <title>歌单广场 | 网易云音乐</title>
   <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
   <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_dark.css" />
   <link rel="stylesheet" href="css/lvmohan_playlist.css" />
 </head>
 
@@ -24,13 +26,24 @@
     </div>
 
     <header class="lvmohan_topbar lvmohan_topbar--fixed" id="lvmohan_topbar">
-      <span class="lvmohan_topbar__title">歌单广场</span>
+      <span class="lvmohan_topbar__title lvmohan_pl-title">歌单广场</span>
       <a class="lvmohan_topbar__action" href="search.html" title="搜索">
         <span data-lvmohan-icon="search"></span>
       </a>
     </header>
 
     <main class="lvmohan_main" id="lvmohan_main">
+
+      <!-- 头图：极光 Canvas -->
+      <section class="lvmohan_pl-hero">
+        <canvas class="lvmohan_canvas" id="lvmohan_pl_canvas"></canvas>
+        <div class="lvmohan_veil"></div>
+        <div class="lvmohan_pl-hero__inner">
+          <p class="lvmohan_pl-hero__kicker">PLAYLIST SQUARE</p>
+          <h1 class="lvmohan_pl-hero__title">总有一张歌单<br />写着你的今天</h1>
+          <p class="lvmohan_pl-hero__sub">按心情、场景与曲风精选，实时统计播放量</p>
+        </div>
+      </section>
 
       <!-- 标签筛选 -->
       <div class="lvmohan_chips" id="lvmohan_tag_list">
@@ -53,6 +66,7 @@
   <script src="js/lvmohan_request.js"></script>
   <script src="js/lvmohan_ui.js"></script>
   <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_canvas.js"></script>
   <script src="js/lvmohan_playlist.js"></script>
 </body>
 

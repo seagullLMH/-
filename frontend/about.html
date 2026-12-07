@@ -12,6 +12,7 @@
   <title>项目导航 | 网易云音乐模仿与制作</title>
   <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
   <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_dark.css" />
   <link rel="stylesheet" href="css/lvmohan_about.css" />
 </head>
 
@@ -36,6 +37,7 @@
     <main class="lvmohan_main" id="lvmohan_main">
 
       <section class="lvmohan_ab-hero">
+        <canvas class="lvmohan_ab-hero__canvas" id="lvmohan_ab_canvas"></canvas>
         <h1 class="lvmohan_ab-hero__title">网易云音乐的模仿与制作</h1>
         <p class="lvmohan_ab-hero__sub">高级网页设计 I · 三级项目 · 吕墨涵 24005240119</p>
         <div class="lvmohan_ab-hero__tags">
@@ -44,6 +46,7 @@
           <span class="lvmohan_ab-chip">MySQL</span>
           <span class="lvmohan_ab-chip">混合推荐算法</span>
           <span class="lvmohan_ab-chip">大模型 AI</span>
+          <span class="lvmohan_ab-chip">Canvas 动画</span>
         </div>
       </section>
 
@@ -125,23 +128,24 @@
           <li><b>数据库</b>：MySQL，11 张表，每表至少 8 条真实业务测试数据。</li>
           <li><b>推荐算法</b>：内容相似度 0.5 + 物品协同过滤 0.35 + 热度衰减 0.15 的混合推荐；相似歌曲使用 Item-CF；热度榜使用时间衰减公式。</li>
           <li><b>大模型</b>：硅基流动 <code>deepseek-ai/DeepSeek-V4.1-Flash</code>，实现 AI 乐评与自然语言找歌。</li>
+          <li><b>动画</b>：Canvas 四类自绘动画（流动极光、粒子星轨、数据条形生长、同心涟漪）+ CSS 关键帧与过渡，覆盖评分要求的多种实现方式。</li>
         </ul>
       </section>
 
-      <!-- 评分为点 -->
+      <!-- 评分点对照 -->
       <section class="lvmohan_ab-section">
         <h2 class="lvmohan_ab-title">评分点对照</h2>
         <ul class="lvmohan_ab-list lvmohan_ab-list--check">
-          <li><span data-lvmohan-icon="check"></span>界面还原度：首页 / 歌单 / 榜单 / 播放页 / 我的，结构与配色对齐 App</li>
+          <li><span data-lvmohan-icon="check"></span>界面还原度：首页 1:1 还原，歌单 / 榜单 / 播放页 / 我的沿用同一套暗色语言</li>
           <li><span data-lvmohan-icon="check"></span>交互完整性：播放器（播放/暂停/上下曲/进度/循环模式）、点赞、评论、收藏、搜索历史</li>
-          <li><span data-lvmohan-icon="check"></span>后端接口：11 张表、60+ 接口，统一 <code>{ code, msg, data }</code> 响应</li>
+          <li><span data-lvmohan-icon="check"></span>后端接口：11 张表、53 个接口，统一 <code>{ code, msg, data }</code> 响应</li>
           <li><span data-lvmohan-icon="check"></span>算法能力：混合推荐 + Item-CF + 热度衰减，前端可视化得分构成</li>
           <li><span data-lvmohan-icon="check"></span>AI 能力：AI 乐评、AI 找歌（自然语言意图解析）</li>
           <li><span data-lvmohan-icon="check"></span>后台管理：数据看板（ECharts 本地引入）+ 歌曲/歌单/用户/评论 CRUD</li>
         </ul>
       </section>
 
-      <p class="lvmohan_ab-foot">吕墨涵 · 24005240119 · 2026-12-03</p>
+      <p class="lvmohan_ab-foot">吕墨涵 · 24005240119 · 2026-12-07</p>
 
     </main>
 
@@ -153,6 +157,20 @@
   <script src="js/lvmohan_request.js"></script>
   <script src="js/lvmohan_ui.js"></script>
   <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_canvas.js"></script>
+  <script>
+    // 头部粒子星轨：近邻连线 + 指针斥力（Canvas 动画）
+    document.addEventListener('DOMContentLoaded', function () {
+      var lvmohan_heroCanvas = document.getElementById('lvmohan_ab_canvas');
+      if (lvmohan_heroCanvas && window.lvmohan_canvas) {
+        window.lvmohan_canvas.stars(lvmohan_heroCanvas, {
+          lvmohan_density: 0.00022,
+          lvmohan_link: 86,
+          lvmohan_color: '255, 255, 255'
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>

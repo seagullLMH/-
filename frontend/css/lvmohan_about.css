@@ -1,54 +1,76 @@
 /**
  * 姓名：【吕墨涵】 | 学号：【24005240119】
- * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：项目导航页样式（概览卡片、页面入口网格、技术说明列表、评分点清单）
+ * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：项目导航页样式（暗色版）。含粒子星轨 Canvas 头部、入口网格、说明列表。
  */
 
 .lvmohan_ab-hero {
-  padding: 20px 16px 18px;
+  position: relative;
+  padding: 26px 16px 22px;
+  overflow: hidden;
   color: #fff;
-  background: linear-gradient(150deg, #2b2b33 0%, #5a1b20 60%, #b40b0b 100%);
+  background: radial-gradient(120% 90% at 20% 0%, #3a1020 0%, #1a1420 46%, #0e0d12 100%);
+  border-bottom: 1px solid var(--lvmohan_d_line);
+}
+
+.lvmohan_ab-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lvmohan_ab-hero__title,
+.lvmohan_ab-hero__sub,
+.lvmohan_ab-hero__tags {
+  position: relative;
+  z-index: 2;
 }
 
 .lvmohan_ab-hero__title {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: 0.6px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
 }
 
 .lvmohan_ab-hero__sub {
-  margin-top: 7px;
+  margin-top: 8px;
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.66);
 }
 
 .lvmohan_ab-hero__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 14px;
+  margin-top: 15px;
 }
 
 .lvmohan_ab-chip {
-  padding: 3px 9px;
+  padding: 4px 10px;
   font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .lvmohan_ab-section {
   margin: 14px 12px 0;
-  padding: 14px;
-  background: #fff;
-  border-radius: var(--lvmohan_radius);
-  box-shadow: var(--lvmohan_shadow);
+  padding: 15px;
+  background: var(--lvmohan_d_card);
+  border: 1px solid var(--lvmohan_d_line);
+  border-radius: 14px;
 }
 
 .lvmohan_ab-title {
   margin-bottom: 12px;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
+  color: var(--lvmohan_d_text);
 }
 
 .lvmohan_ab-grid {
@@ -61,33 +83,43 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 12px 4px;
+  gap: 7px;
+  padding: 13px 4px;
   font-size: 11px;
-  color: var(--lvmohan_text_sub);
-  background: rgba(0, 0, 0, 0.028);
-  border-radius: 10px;
-  transition: color 0.2s var(--lvmohan_ease), background 0.2s var(--lvmohan_ease), transform 0.2s var(--lvmohan_ease);
+  color: var(--lvmohan_d_sub);
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 11px;
+  transition: color 0.2s var(--lvmohan_ease), background 0.2s var(--lvmohan_ease),
+    transform 0.2s var(--lvmohan_ease);
 }
 
 .lvmohan_ab-link .lvmohan_icon {
   font-size: 20px;
-  color: var(--lvmohan_red);
+  color: var(--lvmohan_d_text);
+  transition: color 0.2s var(--lvmohan_ease);
 }
 
 .lvmohan_ab-link:hover {
-  color: var(--lvmohan_red);
-  background: rgba(194, 12, 12, 0.07);
+  color: var(--lvmohan_d_text);
+  background: rgba(255, 255, 255, 0.08);
   transform: translateY(-2px);
+}
+
+.lvmohan_ab-link:hover .lvmohan_icon {
+  color: var(--lvmohan_d_red);
+}
+
+.lvmohan_ab-link:active {
+  transform: scale(0.96);
 }
 
 .lvmohan_ab-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 12px;
+  gap: 11px;
+  font-size: 11.5px;
   line-height: 1.75;
-  color: var(--lvmohan_text_sub);
+  color: var(--lvmohan_d_sub);
 }
 
 .lvmohan_ab-list li {
@@ -97,24 +129,24 @@
 
 .lvmohan_ab-list li::before {
   position: absolute;
-  left: 0;
   top: 9px;
+  left: 0;
   width: 4px;
   height: 4px;
   content: "";
-  background: var(--lvmohan_red_light);
+  background: var(--lvmohan_d_red);
   border-radius: 50%;
 }
 
 .lvmohan_ab-list b {
-  color: var(--lvmohan_text);
+  color: var(--lvmohan_d_text);
 }
 
 .lvmohan_ab-list code {
   padding: 1px 5px;
-  font-size: 11px;
-  color: var(--lvmohan_red);
-  background: rgba(194, 12, 12, 0.07);
+  font-size: 10.5px;
+  color: #ff9d9d;
+  background: rgba(242, 59, 59, 0.12);
   border-radius: 4px;
 }
 
@@ -132,12 +164,12 @@
 .lvmohan_ab-list--check .lvmohan_icon {
   margin-top: 4px;
   font-size: 13px;
-  color: #38b06b;
+  color: #3ecf8e;
 }
 
 .lvmohan_ab-foot {
-  padding: 20px 0 26px;
+  padding: 22px 0 28px;
   font-size: 10.5px;
-  color: var(--lvmohan_text_light);
+  color: var(--lvmohan_d_dim);
   text-align: center;
 }

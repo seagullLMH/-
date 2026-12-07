@@ -12,6 +12,7 @@
   <title>每日推荐 | 网易云音乐</title>
   <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
   <link rel="stylesheet" href="css/lvmohan_common.css" />
+  <link rel="stylesheet" href="css/lvmohan_dark.css" />
   <link rel="stylesheet" href="css/lvmohan_recommend.css" />
 </head>
 
@@ -35,8 +36,9 @@
 
     <main class="lvmohan_main" id="lvmohan_main">
 
-      <!-- 头部 -->
+      <!-- 头部：极光 Canvas + 日期 -->
       <section class="lvmohan_rec-hero">
+        <canvas class="lvmohan_rec-hero__canvas" id="lvmohan_rec_canvas"></canvas>
         <div class="lvmohan_rec-hero__date">
           <span id="lvmohan_rec_day">01</span>
           <span class="lvmohan_rec-hero__month" id="lvmohan_rec_month">12月</span>
@@ -70,6 +72,7 @@
   <script src="js/lvmohan_request.js"></script>
   <script src="js/lvmohan_ui.js"></script>
   <script src="js/lvmohan_player.js"></script>
+  <script src="js/lvmohan_canvas.js"></script>
   <script src="js/lvmohan_recommend.js"></script>
 </body>
 

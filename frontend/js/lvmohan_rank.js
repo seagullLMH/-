@@ -21,6 +21,7 @@
   };
 
   var lvmohan_state = { lvmohan_type: 'hot', lvmohan_songs: [] };
+  var lvmohan_chart = null;
 
   var lvmohan_el = {
     tabs: document.getElementById('lvmohan_rank_tabs'),
@@ -59,6 +60,20 @@
     );
   }
 
+  function lvmohan_drawChart() {
+    var lvmohan_canvas = document.getElementById('lvmohan_rank_canvas');
+    if (!lvmohan_canvas || !window.lvmohan_canvas) return;
+    var lvmohan_top = lvmohan_state.lvmohan_songs.slice(0, 10).map(function (lvmohan_song) {
+      return Number(lvmohan_song.lvmohan_play_count || lvmohan_song.playCount || 0);
+    });
+    if (!lvmohan_top.length) return;
+    if (lvmohan_chart) lvmohan_chart.lvmohan_destroy();
+    lvmohan_chart = window.lvmohan_canvas.bars(lvmohan_canvas, {
+      lvmohan_data: lvmohan_top,
+      lvmohan_accent: '#f23b3b'
+    });
+  }
+
   function lvmohan_render() {
     var lvmohan_info = lvmohan_tabs[lvmohan_state.lvmohan_type];
     lvmohan_el.title.textContent = lvmohan_info.lvmohan_title;
@@ -72,6 +87,7 @@
     }
     lvmohan_el.list.innerHTML = lvmohan_state.lvmohan_songs.map(lvmohan_rowHTML).join('');
     window.lvmohan_renderIcons(lvmohan_el.list);
+    lvmohan_drawChart();
   }
 
   function lvmohan_load(lvmohan_type) {
