@@ -222,9 +222,14 @@ textarea::placeholder {
 
 /* ========== 5. 图标（iconfont.cn 图标字体，颜色继承 currentColor） ========== */
 .lvmohan_icon {
+  font-family: "lvmohan_iconfont" !important;
   font-size: 1em;
+  font-style: normal;
+  font-weight: normal;
   line-height: 1;
   vertical-align: -0.14em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: color 0.2s var(--lvmohan_ease);
 }
 

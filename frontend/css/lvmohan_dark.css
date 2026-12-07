@@ -1,0 +1,365 @@
+/**
+ * 姓名：【吕墨涵】 | 学号：【24005240119】
+ * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：暗色主题公共层。首页（index.html）为 1:1 还原，使用独立的 lvmohan_index.css，
+ *       不引用本文件；其余页面统一引用本文件，保证与首页同一套配色、同一套组件尺寸。
+ *       加载顺序：lvmohan_common.css → lvmohan_dark.css → 各页面样式
+ */
+
+/* ========== 1. 暗色令牌 ========== */
+:root {
+  --lvmohan_d_bg: #0e0d12;
+  --lvmohan_d_bg2: #16151c;
+  --lvmohan_d_card: #1c1b22;
+  --lvmohan_d_card2: #24232c;
+  --lvmohan_d_text: #f2f2f3;
+  --lvmohan_d_sub: #8b8b93;
+  --lvmohan_d_dim: #61616a;
+  --lvmohan_d_line: rgba(255, 255, 255, 0.07);
+  --lvmohan_d_red: #f23b3b;
+  --lvmohan_d_red2: #c20c0c;
+  --lvmohan_d_shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+
+  /* 让公共组件里的旧变量在暗色页面下自动取暗色值 */
+  --lvmohan_bg: var(--lvmohan_d_bg);
+  --lvmohan_card: var(--lvmohan_d_card);
+  --lvmohan_text: var(--lvmohan_d_text);
+  --lvmohan_text_sub: var(--lvmohan_d_sub);
+  --lvmohan_text_light: var(--lvmohan_d_dim);
+  --lvmohan_border: var(--lvmohan_d_line);
+  --lvmohan_shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --lvmohan_shadow_up: 0 -2px 12px rgba(0, 0, 0, 0.4);
+  --lvmohan_red: var(--lvmohan_d_red2);
+  --lvmohan_red_light: var(--lvmohan_d_red);
+}
+
+/* ========== 2. 基础容器 ========== */
+body {
+  background: #08080b;
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_phone {
+  position: relative;
+  background: var(--lvmohan_d_bg);
+  color: var(--lvmohan_d_text);
+}
+
+/* 状态栏：与首页同高（44px）、同色 */
+.lvmohan_statusbar {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--lvmohan_d_text);
+  background: transparent;
+}
+
+.lvmohan_statusbar--dark {
+  background: transparent;
+}
+
+/* 顶部栏：半透明毛玻璃 + 细分隔线 */
+.lvmohan_topbar {
+  height: 50px;
+  color: var(--lvmohan_d_text);
+  background: rgba(14, 13, 18, 0.88);
+  backdrop-filter: saturate(140%) blur(18px);
+  -webkit-backdrop-filter: saturate(140%) blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s var(--lvmohan_ease), border-color 0.3s var(--lvmohan_ease);
+}
+
+.lvmohan_topbar--plain {
+  color: var(--lvmohan_d_text);
+  background: var(--lvmohan_d_bg);
+}
+
+.lvmohan_topbar--scrolled {
+  border-bottom-color: var(--lvmohan_d_line);
+}
+
+.lvmohan_topbar__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_topbar__action {
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_topbar__action:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lvmohan_main {
+  background: var(--lvmohan_d_bg);
+}
+
+/* ========== 3. 文本与通用块 ========== */
+.lvmohan_section__title {
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_section__more {
+  color: var(--lvmohan_d_dim);
+}
+
+.lvmohan_section__more:hover {
+  color: var(--lvmohan_d_red);
+}
+
+.lvmohan_tag {
+  color: var(--lvmohan_d_sub);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: transparent;
+}
+
+.lvmohan_tag--gray {
+  color: var(--lvmohan_d_dim);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* 按钮：主按钮为红色渐变，次按钮为暗底 */
+.lvmohan_btn {
+  color: #fff;
+  background: linear-gradient(135deg, var(--lvmohan_d_red) 0%, #d02330 100%);
+  border: none;
+  box-shadow: 0 6px 18px rgba(210, 30, 45, 0.32);
+}
+
+.lvmohan_btn--ghost {
+  color: var(--lvmohan_d_text);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.lvmohan_btn--gray {
+  color: var(--lvmohan_d_sub);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+/* 芯片（标签筛选） */
+.lvmohan_chip {
+  color: var(--lvmohan_d_sub);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+}
+
+.lvmohan_chip:hover {
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_chip--active {
+  color: #fff;
+  font-weight: 600;
+  background: rgba(242, 59, 59, 0.16);
+  border-color: rgba(242, 59, 59, 0.5);
+}
+
+/* 歌曲行 */
+.lvmohan_songrow {
+  color: var(--lvmohan_d_text);
+  border-bottom: 1px solid var(--lvmohan_d_line);
+}
+
+.lvmohan_songrow:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lvmohan_songrow__index {
+  color: var(--lvmohan_d_dim);
+}
+
+.lvmohan_songrow__name {
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_songrow__meta {
+  color: var(--lvmohan_d_sub);
+}
+
+.lvmohan_songrow--active .lvmohan_songrow__name {
+  color: var(--lvmohan_d_red);
+}
+
+/* 骨架屏 */
+.lvmohan_skeleton {
+  background: #1e1d25;
+}
+
+.lvmohan_skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+
+/* 空状态 */
+.lvmohan_empty {
+  color: var(--lvmohan_d_dim);
+}
+
+.lvmohan_empty .lvmohan_icon {
+  color: #3a3944;
+}
+
+/* 轻提示 */
+.lvmohan_toast {
+  color: var(--lvmohan_d_text);
+  background: rgba(48, 47, 58, 0.96);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+/* ========== 4. 底部导航与迷你播放条 ========== */
+.lvmohan_tabbar {
+  background: rgba(14, 13, 18, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--lvmohan_d_line);
+}
+
+.lvmohan_tabbar__item {
+  color: var(--lvmohan_d_dim);
+}
+
+.lvmohan_tabbar__item--active {
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_mini {
+  color: var(--lvmohan_d_text);
+  background: rgba(30, 29, 37, 0.96);
+  border: 1px solid var(--lvmohan_d_line);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* 未播放时的占位唱片：改用暗色，避免亮白圆点突兀 */
+.lvmohan_mini--empty .lvmohan_mini__cover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+.lvmohan_mini__name {
+  color: var(--lvmohan_d_text);
+}
+
+.lvmohan_mini__meta {
+  color: var(--lvmohan_d_sub);
+}
+
+/* ========== 5. 动画工具类（CSS 动画，与 Canvas 动画互补） ========== */
+@keyframes lvmohan_fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lvmohan_fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lvmohan_float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes lvmohan_breathe {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes lvmohan_sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes lvmohan_ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 59, 59, 0.45);
+  }
+
+  70% {
+    box-shadow: 0 0 0 12px rgba(242, 59, 59, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 59, 59, 0);
+  }
+}
+
+/* 入场：给容器加 .lvmohan_reveal，子项按 --i 依次淡入上移 */
+.lvmohan_reveal>.lvmohan_reveal__item {
+  opacity: 0;
+  animation: lvmohan_fadeUp 0.52s var(--lvmohan_ease) forwards;
+  animation-delay: calc(var(--lvmohan_i, 0) * 42ms);
+}
+
+.lvmohan_float {
+  animation: lvmohan_float 4.2s ease-in-out infinite;
+}
+
+.lvmohan_breathe {
+  animation: lvmohan_breathe 3.6s ease-in-out infinite;
+}
+
+/* ========== 6. Canvas 图层 ========== */
+.lvmohan_canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lvmohan_canvas--fixed {
+  position: fixed;
+}
+
+/* 顶部渐隐遮罩：让 Canvas 与内容自然衔接 */
+.lvmohan_veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 13, 18, 0) 30%, rgba(14, 13, 18, 0.86) 78%, var(--lvmohan_d_bg) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lvmohan_reveal>.lvmohan_reveal__item,
+  .lvmohan_float,
+  .lvmohan_breathe {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
