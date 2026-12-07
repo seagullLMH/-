@@ -82,19 +82,30 @@
 统一封装为一个模块，四个效果均支持 `devicePixelRatio` 自适应、尺寸变化重建、页面隐藏时暂停、
 `prefers-reduced-motion` 降级：
 
-| 效果 | 方法 | 使用页面 | 说明 |
-| --- | --- | --- | --- |
-| 流动极光 | `lvmohan_canvas.aurora()` | 歌单广场、歌单详情、每日推荐 | 多个径向渐变光斑沿三角函数轨迹漂移，`lighter` 叠加混合，形成缓慢流动的彩色光晕 |
-| 粒子星轨 | `lvmohan_canvas.stars()` | 项目导航（关于） | 粒子漂移 + 近邻连线（距离越近越亮）+ 指针斥力，形成可交互的星座网络 |
-| 数据条形 | `lvmohan_canvas.bars()` | 排行榜 | 读取后端真实播放量，柱体按 `easeOutCubic` 依次生长，顶端带流动高光 |
-| 同心涟漪 | `lvmohan_canvas.ripple()` | 搜索 | 点击时向外扩散三层涟漪，作为输入反馈 |
+| 效果 | 方法 | 使用页面 | 触发条件 | 时长 / 缓动 |
+| --- | --- | --- | --- | --- |
+| 流动极光 | `lvmohan_canvas.aurora()` | 歌单广场、歌单详情、每日推荐 | 页面加载（`DOMContentLoaded`）后自动启动 | 无限循环，`requestAnimationFrame` 逐帧驱动，光斑相位速度 `0.00006~0.00016 /ms`，渐变半径按 `sin` 起伏 |
+| 粒子星轨 | `lvmohan_canvas.stars()` | 项目导航（关于） | 页面加载后自动启动；鼠标移入触发斥力 | 无限循环；指针 90px 半径内粒子按距离平方反比推开，连线在 `√8100=90px` 内渐变透明度 |
+| 数据条形 | `lvmohan_canvas.bars()` | 排行榜 | 接口返回 Top10 播放量后启动 | **900ms**，`easeOutCubic`（`1-(1-p)³`），10 根柱按 `i×0.035` 错峰；顶端高光按 `sin(t/420)` 循环 |
+| 同心涟漪 | `lvmohan_canvas.ripple()` | 搜索 | 点击快捷入口或结果项（`click`） | 单次 **约 1.67s**（`t+=0.016`，上限 1.6）；三层同心圆错开 `0.16` 相位，半径 `p×130px`，透明度线性衰减 |
 
 ### 2. CSS 动画
 
-- `transition`：卡片悬浮上移、封面缩放、按钮按压、颜色过渡（全站 60+ 处）；
-- `@keyframes`：`fadeUp` 列表入场（按 `--lvmohan_i` 逐项延迟）、`float` 唱片浮动、
-  `breathe` 呼吸、`sheen` 排行榜头部流光扫过、`grow` 推荐得分条从左生长、`disc` 黑胶旋转；
-- 动画方式覆盖 **Canvas 绘制 + CSS 过渡 + CSS 关键帧** 三类。
+全站统一缓动变量 `--lvmohan_ease: cubic-bezier(0.22, 0.61, 0.36, 1)`（先快后缓，近似 ease-out）。
+
+| 效果 | 触发条件 | 时长 / 缓动 | 使用位置 |
+| --- | --- | --- | --- |
+| 列表入场 `lvmohan_fadeUp` | 数据渲染完成，按 `--lvmohan_i` 逐项延迟 | **0.52s**，`ease` + `forwards`，每项错峰 `0.06s` | 全部列表页 |
+| 唱片浮动 `lvmohan_float` | 播放条出现即启动 | **4.2s**，`ease-in-out`，无限交替 | 首页胶囊播放条 |
+| 呼吸 `lvmohan_breathe` | 常驻 | **3.6s**，`ease-in-out`，无限交替 | VIP 卡、空态插画 |
+| 黑胶旋转 `lvmohan_disc` | 播放态切换 | **8s**，`linear`，无限 | 播放条唱片 |
+| 骨架微光 `lvmohan_shimmer` | 加载中 | **1.4s**，`linear`，无限 | 骨架屏 |
+| 头部流光 `lvmohan_sheen` | 排行榜头部渲染后 | **2.6s**，`ease-in-out`，无限 | 排行榜 |
+| 得分条生长 `grow` | 得分数据就绪 | **0.7s**，`cubic-bezier(.22,.61,.36,1)` | 每日推荐 |
+| 按钮/卡片 `transition` | 悬浮、按压、聚焦 | **0.2~0.45s**，统一 `--lvmohan_ease` | 全站 60+ 处 |
+
+- 全部动画在 `prefers-reduced-motion: reduce` 下降级为无动画（`animation: none`），Canvas 模块同样跳过绘制循环；
+- 动画方式覆盖 **Canvas 绘制 + CSS 过渡 + CSS 关键帧** 三类，满足"至少两种"的要求。
 
 ## 六、本地运行步骤
 
@@ -107,16 +118,23 @@
    ```
 
    > 若 cnpm 不可用，改用 `npm i`。
-3. 配置数据库连接（`backend/.env`，该文件不提交）：
+3. 配置数据库连接：把 `backend/.env.example` 复制为 `backend/.env`（`.env` 含凭据，不提交），按本机情况修改：
 
    ```env
    DB_USER=root
-   DB_PASSWORD=root
+   DB_PASSWORD=你的 MySQL 密码
    DB_HOST=localhost
-   DB_NAME=lvmohan_netease
+   DB_NAME=lvmohan_project
    ```
 
-   数据库表与测试数据可完全依据 `24005240119-吕墨涵-database.md` 重建，也可直接导入 `24005240119-吕墨涵.sql`；服务启动时会自动建表并补齐种子数据。
+   数据库表与测试数据可完全依据 `24005240119-吕墨涵-database.md` 重建，也可直接导入 `24005240119-吕墨涵.sql`：
+
+   ```bat
+   mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS lvmohan_project DEFAULT CHARSET utf8mb4"
+   mysql -u root -p lvmohan_project < 24005240119-吕墨涵.sql
+   ```
+
+   服务启动时会自动建表并补齐种子数据，因此导入 `.sql` 与不导入均可运行。
 4. 配置大模型（可选，不配置则 AI 功能走本地模板）：
 
    ```env
