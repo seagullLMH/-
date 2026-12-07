@@ -1,121 +1,930 @@
 /**
  * 姓名：【吕墨涵】 | 学号：【24005240119】
  * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：首页（发现页）样式：金刚区、热歌榜卡片、声波画布、页脚
+ * 说明：首页（推荐流）样式。按 App 截图实测还原：暗色主题，
+ *       顶部 tab 导航、活动 banner、功能卡片、三分页歌曲列表、
+ *       横向歌单轨道、排行榜、漂浮胶囊播放条与文字 tab。
+ *       实测基准：截图 1080×2412（3 倍图），折算 360 CSS px 宽。
  */
 
-/* 金刚区 */
-.lvmohan_quick {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  padding: 16px 10px 4px;
+/* ========== 1. 暗色令牌（仅首页使用） ========== */
+body {
+  background: #08080a;
 }
 
-.lvmohan_quick__item {
+.lvmohan_phone--dark {
+  --lvmohan_d_bg: #0e0d12;
+  --lvmohan_d_card: #282830;
+  --lvmohan_d_text: #f2f2f3;
+  --lvmohan_d_sub: #8b8b93;
+  --lvmohan_d_line: rgba(255, 255, 255, 0.07);
+  --lvmohan_d_red: #f23b3b;
+
+  background: var(--lvmohan_d_bg);
+  color: var(--lvmohan_d_text);
+}
+
+/* ========== 2. 状态栏 ========== */
+.lvmohan_status {
   display: flex;
-  flex-direction: column;
+  flex: none;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--lvmohan_text_sub);
-  transition: color 0.25s var(--lvmohan_ease), transform 0.25s var(--lvmohan_ease);
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.2px;
 }
 
-.lvmohan_quick__item:hover {
-  color: var(--lvmohan_red);
-  transform: translateY(-2px);
+.lvmohan_status__time {
+  min-width: 42px;
 }
 
-.lvmohan_quick__icon {
+/* 中间的设备胶囊（截图里显示「2台」） */
+.lvmohan_status__pill {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 46px;
+  height: 24px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: #000;
+  border-radius: 12px;
+}
+
+.lvmohan_status__right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.lvmohan_status__signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 11px;
+}
+
+.lvmohan_status__signal i {
+  width: 2.5px;
+  background: #fff;
+  border-radius: 1px;
+}
+
+.lvmohan_status__signal i:nth-child(1) {
+  height: 4px;
+}
+
+.lvmohan_status__signal i:nth-child(2) {
+  height: 6px;
+}
+
+.lvmohan_status__signal i:nth-child(3) {
+  height: 8px;
+}
+
+.lvmohan_status__signal i:nth-child(4) {
+  height: 11px;
+}
+
+.lvmohan_status__battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 3px;
+}
+
+.lvmohan_status__battery::before {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 5px;
+  content: "";
+  background: #fff;
+  border-radius: 1px;
+}
+
+.lvmohan_status__battery::after {
+  position: absolute;
+  top: 3px;
+  right: -3px;
+  width: 2px;
+  height: 4px;
+  content: "";
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 0 1px 1px 0;
+}
+
+/* ========== 3. 顶部导航 ========== */
+.lvmohan_hometop {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 46px;
+  background: var(--lvmohan_d_bg);
+}
+
+.lvmohan_hometop__menu,
+.lvmohan_hometop__search {
+  display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 46px;
   height: 46px;
   font-size: 23px;
-  color: var(--lvmohan_red);
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(194, 12, 12, 0.12);
-  transition: box-shadow 0.25s var(--lvmohan_ease);
+  color: #fff;
 }
 
-.lvmohan_quick__item:hover .lvmohan_quick__icon {
-  box-shadow: 0 8px 18px rgba(194, 12, 12, 0.22);
+.lvmohan_hometop__search {
+  font-size: 22px;
 }
 
-/* 热歌榜卡片 */
-.lvmohan_hotcard {
+.lvmohan_hometabs {
+  display: flex;
+  flex: 1;
+  gap: 19px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.lvmohan_hometabs::-webkit-scrollbar {
+  display: none;
+}
+
+.lvmohan_hometabs__item {
   position: relative;
-  overflow: hidden;
-  background: var(--lvmohan_card);
-  border-radius: var(--lvmohan_radius);
-  box-shadow: var(--lvmohan_shadow);
-}
-
-.lvmohan_wave {
-  display: block;
-  width: 100%;
-  height: 46px;
-  background: linear-gradient(120deg, #c20c0c 0%, #ec4141 60%, #ff8a65 100%);
-}
-
-.lvmohan_hotcard__list {
-  padding: 4px 0 6px;
-}
-
-.lvmohan_hotcard__list .lvmohan_songrow {
-  padding: 8px 14px;
-}
-
-.lvmohan_hotcard__list .lvmohan_songrow__index {
-  font-weight: 700;
-  color: var(--lvmohan_red);
-}
-
-.lvmohan_hotcard__list .lvmohan_songrow__cover {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.lvmohan_hotcard__list .lvmohan_songrow__op {
-  font-size: 16px;
-}
-
-/* 页脚 */
-.lvmohan_index_footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 22px 0 26px;
-  font-size: 11px;
-  color: var(--lvmohan_text_light);
-}
-
-/* 滚动后顶部栏加重阴影 */
-.lvmohan_topbar--scrolled {
-  box-shadow: 0 2px 10px rgba(120, 0, 0, 0.25);
-}
-
-/* 页脚快捷链接 */
-.lvmohan_index_links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 12px;
-  margin-bottom: 8px;
-}
-
-.lvmohan_index_links a {
-  font-size: 11.5px;
-  color: var(--lvmohan_text_sub);
+  flex: none;
+  padding: 12px 1px;
+  font-size: 15.5px;
+  color: var(--lvmohan_d_sub);
   transition: color 0.2s var(--lvmohan_ease);
 }
 
-.lvmohan_index_links a:hover {
-  color: var(--lvmohan_red);
+.lvmohan_hometabs__item:hover {
+  color: #d8d8dc;
+}
+
+.lvmohan_hometabs__item--active {
+  font-weight: 700;
+  color: #fff;
+}
+
+.lvmohan_hometabs__item--active::after {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 26px;
+  height: 2.5px;
+  content: "";
+  background: #fff;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: lvmohan_underline 0.35s var(--lvmohan_ease);
+}
+
+@keyframes lvmohan_underline {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 26px;
+    opacity: 1;
+  }
+}
+
+/* ========== 4. 滚动区 ========== */
+.lvmohan_homemain {
+  position: relative;
+  flex: 1;
+  padding-bottom: 150px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lvmohan_homemain::-webkit-scrollbar {
+  width: 0;
+}
+
+/* ========== 5. 区块通用 ========== */
+.lvmohan_sect {
+  padding-top: 20px;
+}
+
+.lvmohan_sect__head {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0 16px 11px;
+}
+
+.lvmohan_sect__title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fff;
+}
+
+.lvmohan_sect__more {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1px;
+  font-size: 15px;
+  color: #9a9aa2;
+}
+
+.lvmohan_sect__sub {
+  margin-left: 6px;
+  font-size: 12.5px;
+  color: var(--lvmohan_d_sub);
+}
+
+/* ========== 6. 顶部四张入口卡 ========== */
+.lvmohan_sect--entry {
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.lvmohan_rcards {
+  display: flex;
+  gap: 11px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.lvmohan_rcards::-webkit-scrollbar {
+  display: none;
+}
+
+.lvmohan_rcard {
+  position: relative;
+  flex: none;
+  width: 139px;
+  height: 192px;
+  overflow: hidden;
+  background: #1b1b22;
+  border-radius: 9px;
+  scroll-snap-align: start;
+  transition: transform 0.28s var(--lvmohan_ease);
+}
+
+.lvmohan_rcard:active {
+  transform: scale(0.97);
+}
+
+.lvmohan_rcard__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lvmohan_rcard__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0.76) 100%);
+}
+
+.lvmohan_rcard__text {
+  position: absolute;
+  right: 10px;
+  bottom: 15px;
+  left: 12px;
+}
+
+.lvmohan_rcard--play .lvmohan_rcard__text {
+  right: 44px;
+}
+
+.lvmohan_rcard__name {
+  display: block;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_rcard__desc {
+  display: block;
+  margin-top: 5px;
+  overflow: hidden;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 右下角播放键 */
+.lvmohan_rcard__play {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  color: #fff;
+}
+
+/* 「相似歌曲」：浅米色底，整体提亮 */
+.lvmohan_rcard--soft {
+  background: #cabbb6;
+}
+
+.lvmohan_rcard--soft .lvmohan_rcard__shade {
+  background: linear-gradient(
+    180deg,
+    rgba(212, 186, 183, 0.9) 0%,
+    rgba(206, 176, 173, 0.62) 46%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+}
+
+/* 「相似艺人」：圆形头像居上，深色底 */
+.lvmohan_rcard--artist {
+  background: radial-gradient(circle at 50% 30%, #1e2638 0%, #0e1017 66%);
+}
+
+.lvmohan_rcard--artist .lvmohan_rcard__img {
+  inset: 12px auto auto 50%;
+  width: 70px;
+  height: 70px;
+  opacity: 0.58;
+  filter: brightness(0.72) saturate(0.7);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.lvmohan_rcard--artist .lvmohan_rcard__shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* ========== 8. 三分页歌曲列表（一页 3 首，右缘露下一页封面） ========== */
+.lvmohan_pager {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.lvmohan_pager::-webkit-scrollbar {
+  display: none;
+}
+
+.lvmohan_pager__page {
+  flex: none;
+  width: calc(100% - 16px);
+  scroll-snap-align: start;
+}
+
+.lvmohan_song {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 0 16px;
+  gap: 12px;
+  transition: background 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_song:active {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lvmohan_song__cover {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  background: #23232b;
+  border-radius: 7px;
+}
+
+.lvmohan_song__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lvmohan_song__name {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #f2f2f3;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_song__meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  min-width: 0;
+}
+
+.lvmohan_song__tag {
+  flex: none;
+  padding: 1px 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--lvmohan_d_red);
+  background: rgba(242, 59, 59, 0.18);
+  border-radius: 3px;
+}
+
+.lvmohan_song__tag--vip {
+  color: #e0b06a;
+  background: rgba(224, 176, 106, 0.16);
+}
+
+.lvmohan_song__artist {
+  font-size: 12.5px;
+  color: var(--lvmohan_d_sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_song__play {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  color: #f2f2f3;
+  opacity: 0.92;
+  transition: transform 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_song__play:active {
+  transform: scale(0.84);
+}
+
+/* ========== 9. 横向歌单 / 趋势轨道 ========== */
+.lvmohan_track {
+  display: flex;
+  gap: 11px;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.lvmohan_track::-webkit-scrollbar {
+  display: none;
+}
+
+.lvmohan_track__item {
+  flex: none;
+  width: 128px;
+  scroll-snap-align: start;
+}
+
+.lvmohan_track__box {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  background: #1b1b22;
+  border-radius: 9px;
+  transition: transform 0.28s var(--lvmohan_ease);
+}
+
+.lvmohan_track__item:active .lvmohan_track__box {
+  transform: scale(0.97);
+}
+
+.lvmohan_track__box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 封面左下角的小标签 */
+.lvmohan_track__tag {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  padding: 2px 6px;
+  overflow: hidden;
+  font-size: 10.5px;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: rgba(0, 0, 0, 0.42);
+  border-radius: 0 7px 0 9px;
+}
+
+/* 封面左上角播放量 */
+.lvmohan_track__count {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.lvmohan_track__play {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.lvmohan_track__name {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #e6e6ea;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ========== 10. 排行榜卡片 ========== */
+.lvmohan_rankcard {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.lvmohan_rankcard__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff8a8a 0%, #e8546a 55%, #b8365c 100%);
+}
+
+.lvmohan_rankcard__bg--blue {
+  background: linear-gradient(135deg, #7d7bff 0%, #5a5ce0 55%, #3730b0 100%);
+}
+
+.lvmohan_rankcard__bg--dark {
+  background: linear-gradient(135deg, #4a4a56 0%, #2c2c36 60%, #1c1c24 100%);
+}
+
+.lvmohan_rankcard__name {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  transform: translateY(-50%);
+}
+
+.lvmohan_rankcard__count {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ========== 11. 艺人新动向 ========== */
+.lvmohan_artistcard {
+  position: relative;
+  flex: none;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  background: #22222a;
+  border-radius: 9px;
+}
+
+.lvmohan_artistcard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.lvmohan_artistcard__info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+}
+
+.lvmohan_artistcard__tag {
+  display: block;
+  font-size: 10px;
+  color: #ffd7d7;
+}
+
+.lvmohan_artistcard__name {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ========== 12. 播客行（双行标题） ========== */
+.lvmohan_podcast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.lvmohan_podcast__cover {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  background: #23232b;
+  border-radius: 7px;
+}
+
+.lvmohan_podcast__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lvmohan_podcast__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: #f2f2f3;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.lvmohan_podcast__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--lvmohan_d_sub);
+}
+
+.lvmohan_podcast__tag {
+  padding: 1px 5px;
+  color: #c9c9d2;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 3px;
+}
+
+/* ========== 13. 漂浮胶囊播放条 ========== */
+.lvmohan_pill {
+  position: absolute;
+  right: 22px;
+  bottom: 64px;
+  left: 22px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 14px 0 7px;
+  cursor: pointer;
+  background: rgba(30, 30, 34, 0.96);
+  border-radius: 29px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s var(--lvmohan_ease), background 0.25s var(--lvmohan_ease);
+}
+
+.lvmohan_pill:active {
+  transform: scale(0.985);
+}
+
+/* 黑胶唱片：封面 + 黑圈 + 中心孔 */
+.lvmohan_pill__disc {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  background: #111;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #000, inset 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.lvmohan_pill__disc img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  height: 58%;
+  object-fit: cover;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.lvmohan_pill__disc::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  content: "";
+  background: #000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.lvmohan_pill--playing .lvmohan_pill__disc {
+  animation: lvmohan_disc 9s linear infinite;
+}
+
+.lvmohan_pill__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvmohan_pill__name {
+  display: block;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lvmohan_pill__ops {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.lvmohan_pill__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  color: #f2f2f3;
+  border-radius: 50%;
+  transition: background 0.2s var(--lvmohan_ease), transform 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_pill__btn:active {
+  transform: scale(0.88);
+}
+
+/* 播放按钮带描边圆环，与截图一致 */
+.lvmohan_pill__btn--play {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+  border: 1.6px solid rgba(255, 255, 255, 0.85);
+}
+
+/* ========== 14. 底部文字 tab ========== */
+.lvmohan_bottombar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding-bottom: 2px;
+  background: var(--lvmohan_d_bg);
+}
+
+.lvmohan_bottombar__item {
+  flex: 1;
+  font-size: 17px;
+  color: var(--lvmohan_d_sub);
+  text-align: center;
+  transition: color 0.2s var(--lvmohan_ease), transform 0.2s var(--lvmohan_ease);
+}
+
+.lvmohan_bottombar__item:active {
+  transform: scale(0.94);
+}
+
+.lvmohan_bottombar__item--active {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ========== 15. 侧边抽屉（汉堡菜单） ========== */
+.lvmohan_drawer-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.28s var(--lvmohan_ease);
+  pointer-events: none;
+}
+
+.lvmohan_drawer-mask--show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lvmohan_drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 74%;
+  padding: 22px 18px;
+  overflow-y: auto;
+  background: #16151b;
+  transform: translateX(-100%);
+  transition: transform 0.3s var(--lvmohan_ease);
+}
+
+.lvmohan_drawer-mask--show .lvmohan_drawer {
+  transform: translateX(0);
+}
+
+.lvmohan_drawer__title {
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.lvmohan_drawer__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  font-size: 15px;
+  color: #e2e2e8;
+  border-bottom: 1px solid var(--lvmohan_d_line);
+}
+
+.lvmohan_drawer__item .lvmohan_icon {
+  font-size: 19px;
+  color: #a3a3ad;
+}
+
+/* ========== 16. 骨架屏（暗色版） ========== */
+.lvmohan_dark-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #1c1c23;
+  border-radius: 9px;
+}
+
+.lvmohan_dark-skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.07) 50%, transparent 80%);
+  animation: lvmohan_shimmer 1.2s infinite;
 }

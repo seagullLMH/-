@@ -2,118 +2,237 @@
 <!--
   姓名：【吕墨涵】 | 学号：【24005240119】
   时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  说明：网易云音乐首页（发现页），高精度还原 App 首屏结构：搜索栏、轮播、金刚区、推荐歌单、热歌榜、底部 Tab 与 mini 播放器
+  说明：首页（推荐流）。按 App 截图 1:1 还原：状态栏、顶部 tab（心动/推荐/音乐/播客/听书）、
+        四张入口卡（雷达歌单/相似歌曲/相似艺人/每日播客）、分页歌曲列表、歌单轨道、排行榜、
+        黑胶 VIP、播客推荐、漂浮胶囊播放器与底部文字 tab。数据全部来自本项目后端接口。
 -->
 <html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>发现 | 网易云音乐</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>推荐 | 网易云音乐</title>
   <link rel="stylesheet" href="fonts/lvmohan_iconfont.css" />
   <link rel="stylesheet" href="css/lvmohan_common.css" />
   <link rel="stylesheet" href="css/lvmohan_index.css" />
 </head>
 
 <body>
-  <div class="lvmohan_phone">
+  <div class="lvmohan_phone lvmohan_phone--dark" id="lvmohan_phone">
 
     <!-- 状态栏 -->
-    <div class="lvmohan_statusbar">
-      <span data-lvmohan-clock>9:41</span>
-      <span>5G</span>
+    <div class="lvmohan_status">
+      <span class="lvmohan_status__time" data-lvmohan-clock>6:47</span>
+      <span class="lvmohan_status__pill">1台</span>
+      <span class="lvmohan_status__right">
+        <span>5G</span>
+        <span class="lvmohan_status__signal"><i></i><i></i><i></i><i></i></span>
+        <span class="lvmohan_status__charge">66</span>
+        <span class="lvmohan_status__battery"></span>
+      </span>
     </div>
 
-    <!-- 顶部搜索栏 -->
-    <header class="lvmohan_topbar" id="lvmohan_topbar">
-      <a class="lvmohan_topbar__action" href="about.html" title="关于本项目">
-        <span data-lvmohan-icon="list"></span>
-      </a>
-      <a class="lvmohan_searchbar" href="search.html">
+    <!-- 顶部导航：汉堡 + 频道 tab + 搜索 -->
+    <header class="lvmohan_hometop">
+      <button class="lvmohan_hometop__menu" id="lvmohan_menu_btn" type="button" aria-label="打开侧边栏">
+        <span data-lvmohan-icon="menu"></span>
+      </button>
+      <nav class="lvmohan_hometabs" id="lvmohan_tabs">
+        <a class="lvmohan_hometabs__item" href="javascript:;" data-lvmohan-tab="心动">心动</a>
+        <a class="lvmohan_hometabs__item lvmohan_hometabs__item--active" href="javascript:;" data-lvmohan-tab="推荐">推荐</a>
+        <a class="lvmohan_hometabs__item" href="javascript:;" data-lvmohan-tab="音乐">音乐</a>
+        <a class="lvmohan_hometabs__item" href="javascript:;" data-lvmohan-tab="播客">播客</a>
+        <a class="lvmohan_hometabs__item" href="javascript:;" data-lvmohan-tab="听书">听书</a>
+      </nav>
+      <a class="lvmohan_hometop__search" href="search.html" aria-label="搜索">
         <span data-lvmohan-icon="search"></span>
-        <span class="lvmohan_searchbar__text" id="lvmohan_search_hint">搜索歌曲、歌手、歌单</span>
-      </a>
-      <a class="lvmohan_topbar__action" href="ai.html" title="AI 音乐助手">
-        <span data-lvmohan-icon="robot"></span>
       </a>
     </header>
 
-    <!-- 主内容 -->
-    <main class="lvmohan_main" id="lvmohan_main">
+    <!-- 滚动内容 -->
+    <main class="lvmohan_homemain" id="lvmohan_main">
 
-      <!-- 轮播图 -->
-      <div class="lvmohan_banner" id="lvmohan_banner">
-        <div class="lvmohan_banner__track" id="lvmohan_banner_track"></div>
-        <div class="lvmohan_banner__dots" id="lvmohan_banner_dots"></div>
-      </div>
+      <!-- 1. 顶部四张入口卡（雷达歌单 / 相似歌曲 / 相似艺人 / 每日播客） -->
+      <section class="lvmohan_sect lvmohan_sect--entry">
+        <div class="lvmohan_rcards">
 
-      <!-- 金刚区 -->
-      <section class="lvmohan_quick">
-        <a class="lvmohan_quick__item" href="recommend.html">
-          <span class="lvmohan_quick__icon"><span data-lvmohan-icon="recommend"></span></span>
-          <span>每日推荐</span>
-        </a>
-        <a class="lvmohan_quick__item" href="rank.html">
-          <span class="lvmohan_quick__icon"><span data-lvmohan-icon="rank"></span></span>
-          <span>排行榜</span>
-        </a>
-        <a class="lvmohan_quick__item" href="playlist.html">
-          <span class="lvmohan_quick__icon"><span data-lvmohan-icon="playlist"></span></span>
-          <span>歌单</span>
-        </a>
-        <a class="lvmohan_quick__item" href="search.html">
-          <span class="lvmohan_quick__icon"><span data-lvmohan-icon="search"></span></span>
-          <span>搜索</span>
-        </a>
-      </section>
+          <a class="lvmohan_rcard lvmohan_rcard--play" href="playlist-detail.html?id=1">
+            <img class="lvmohan_rcard__img" src="images/covers/lvmohan_pl_01.jpg" alt="" />
+            <span class="lvmohan_rcard__shade"></span>
+            <span class="lvmohan_rcard__text">
+              <b class="lvmohan_rcard__name">雷达歌单</b>
+              <i class="lvmohan_rcard__desc">反复聆听你爱…</i>
+            </span>
+            <span class="lvmohan_rcard__play" data-lvmohan-icon="play"></span>
+          </a>
 
-      <!-- 推荐歌单 -->
-      <section class="lvmohan_section">
-        <div class="lvmohan_section__head">
-          <h2 class="lvmohan_section__title">推荐歌单</h2>
-          <a class="lvmohan_section__more" href="playlist.html">更多<span data-lvmohan-icon="arrow"></span></a>
-        </div>
-        <div class="lvmohan_grid" id="lvmohan_playlist_grid"></div>
-      </section>
+          <a class="lvmohan_rcard lvmohan_rcard--soft" href="recommend.html">
+            <img class="lvmohan_rcard__img" src="images/covers/lvmohan_pl_02.jpg" alt="" />
+            <span class="lvmohan_rcard__shade"></span>
+            <span class="lvmohan_rcard__text">
+              <b class="lvmohan_rcard__name">相似歌曲</b>
+              <i class="lvmohan_rcard__desc">从你喜欢的歌听起</i>
+            </span>
+          </a>
 
-      <!-- 热歌榜 -->
-      <section class="lvmohan_section">
-        <div class="lvmohan_section__head">
-          <h2 class="lvmohan_section__title">热歌榜</h2>
-          <a class="lvmohan_section__more" href="rank.html">完整榜单<span data-lvmohan-icon="arrow"></span></a>
-        </div>
-        <div class="lvmohan_hotcard">
-          <canvas class="lvmohan_wave" id="lvmohan_wave_canvas"></canvas>
-          <div class="lvmohan_hotcard__list" id="lvmohan_hot_list"></div>
+          <a class="lvmohan_rcard lvmohan_rcard--artist" href="search.html">
+            <img class="lvmohan_rcard__img" src="images/avatars/lvmohan_artist_03.jpg" alt="" />
+            <span class="lvmohan_rcard__shade"></span>
+            <span class="lvmohan_rcard__text">
+              <b class="lvmohan_rcard__name">相似艺人</b>
+              <i class="lvmohan_rcard__desc">从你喜欢的艺人听起</i>
+            </span>
+          </a>
+
+          <a class="lvmohan_rcard" href="about.html">
+            <img class="lvmohan_rcard__img" src="images/covers/lvmohan_pl_03.jpg" alt="" />
+            <span class="lvmohan_rcard__shade"></span>
+            <span class="lvmohan_rcard__text">
+              <b class="lvmohan_rcard__name">每日播客</b>
+              <i class="lvmohan_rcard__desc">人到中年，一…</i>
+            </span>
+          </a>
+
         </div>
       </section>
 
-      <footer class="lvmohan_index_footer">
-        <nav class="lvmohan_index_links">
-          <a href="profile.html">我的</a>
-          <a href="login.html">登录</a>
-          <a href="register.html">注册</a>
-          <a href="about.html">关于项目</a>
-          <a href="database.html">数据库测试</a>
-          <a href="admin/login.html">后台管理</a>
-        </nav>
-        <span>吕墨涵 · 24005240119</span>
-        <span>网易云音乐模仿与制作 · 课程三级项目</span>
-      </footer>
+      <!-- 3. 根据你喜爱的歌曲推荐（三分页，一页 3 首） -->
+      <section class="lvmohan_sect" id="lvmohan_like_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">根据你喜爱的歌曲推荐</h2>
+        </div>
+        <div class="lvmohan_pager" id="lvmohan_like_pager"></div>
+      </section>
 
+      <!-- 4. 推荐歌单 -->
+      <section class="lvmohan_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">推荐歌单</h2>
+          <a class="lvmohan_sect__more" href="playlist.html" aria-label="更多歌单">
+            <span data-lvmohan-icon="arrow"></span>
+          </a>
+        </div>
+        <div class="lvmohan_track" id="lvmohan_pl_track"></div>
+      </section>
+
+      <!-- 5. 雷达歌单 -->
+      <section class="lvmohan_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title" id="lvmohan_radar_title">20001LMH 的雷达歌单</h2>
+        </div>
+        <div class="lvmohan_track" id="lvmohan_radar_track"></div>
+      </section>
+
+      <!-- 6. 心情氛围 -->
+      <section class="lvmohan_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">心情氛围</h2>
+        </div>
+        <div class="lvmohan_track" id="lvmohan_mood_track"></div>
+      </section>
+
+      <!-- 7. 排行榜 -->
+      <section class="lvmohan_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">排行榜</h2>
+          <a class="lvmohan_sect__more" href="rank.html" aria-label="更多排行榜">
+            <span data-lvmohan-icon="arrow"></span>
+          </a>
+        </div>
+        <div class="lvmohan_track" id="lvmohan_rank_track"></div>
+      </section>
+
+      <!-- 8. 你关注的艺人新动向 -->
+      <section class="lvmohan_sect" id="lvmohan_artist_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">你关注的艺人新动向</h2>
+          <a class="lvmohan_sect__more" href="javascript:;" aria-label="更多艺人">
+            <span data-lvmohan-icon="arrow"></span>
+          </a>
+        </div>
+        <div class="lvmohan_track" id="lvmohan_artist_track"></div>
+      </section>
+
+      <!-- 9. 每周新热趋势 -->
+      <section class="lvmohan_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">每周新热趋势</h2>
+          <a class="lvmohan_sect__more" href="javascript:;" aria-label="更多趋势">
+            <span data-lvmohan-icon="arrow"></span>
+          </a>
+        </div>
+        <div class="lvmohan_track" id="lvmohan_trend_track"></div>
+      </section>
+
+      <!-- 10. 黑胶 VIP 专属好歌 -->
+      <section class="lvmohan_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">黑胶VIP专属好歌</h2>
+          <a class="lvmohan_sect__more" href="javascript:;" aria-label="更多 VIP 歌曲">
+            <span data-lvmohan-icon="arrow"></span>
+          </a>
+        </div>
+        <div id="lvmohan_vip_list"></div>
+      </section>
+
+      <!-- 11. 根据你听过的热门节目推荐 -->
+      <section class="lvmohan_sect" id="lvmohan_pod_sect">
+        <div class="lvmohan_sect__head">
+          <h2 class="lvmohan_sect__title">根据你听过的热门节目推荐</h2>
+          <a class="lvmohan_sect__more" href="javascript:;" aria-label="更多节目">
+            <span data-lvmohan-icon="arrow"></span>
+          </a>
+        </div>
+        <div id="lvmohan_pod_list"></div>
+      </section>
+
+      <div class="lvmohan_loading-more" id="lvmohan_load_more">正在加载更多推荐…</div>
     </main>
 
-    <!-- mini 播放器 -->
-    <div class="lvmohan_mini" data-lvmohan-mini></div>
+    <!-- 漂浮胶囊播放条 -->
+    <div class="lvmohan_pill" id="lvmohan_pill">
+      <div class="lvmohan_pill__disc">
+        <img id="lvmohan_pill_cover" src="images/covers/lvmohan_cover_01.jpg" alt="" />
+      </div>
+      <div class="lvmohan_pill__main">
+        <span class="lvmohan_pill__name" id="lvmohan_pill_name">山海邮局</span>
+      </div>
+      <div class="lvmohan_pill__ops">
+        <button class="lvmohan_pill__btn lvmohan_pill__btn--play" id="lvmohan_pill_play" type="button" aria-label="播放">
+          <span data-lvmohan-icon="play"></span>
+        </button>
+        <button class="lvmohan_pill__btn" id="lvmohan_pill_list" type="button" aria-label="播放列表">
+          <span data-lvmohan-icon="playlist"></span>
+        </button>
+      </div>
+    </div>
 
-    <!-- 底部 Tab -->
-    <nav class="lvmohan_tabbar" data-lvmohan-tabbar></nav>
+    <!-- 底部文字 tab -->
+    <nav class="lvmohan_bottombar">
+      <a class="lvmohan_bottombar__item lvmohan_bottombar__item--active" href="index.html">首页</a>
+      <a class="lvmohan_bottombar__item" href="search.html">搜索</a>
+      <a class="lvmohan_bottombar__item" href="about.html">笔记</a>
+      <a class="lvmohan_bottombar__item" href="profile.html">我的</a>
+    </nav>
 
+    <!-- 侧边抽屉 -->
+    <div class="lvmohan_drawer-mask" id="lvmohan_drawer_mask">
+      <aside class="lvmohan_drawer">
+        <h3 class="lvmohan_drawer__title">网易云音乐</h3>
+        <a class="lvmohan_drawer__item" href="index.html"><span data-lvmohan-icon="home"></span>发现音乐</a>
+        <a class="lvmohan_drawer__item" href="playlist.html"><span data-lvmohan-icon="playlist"></span>我的歌单</a>
+        <a class="lvmohan_drawer__item" href="rank.html"><span data-lvmohan-icon="rank"></span>排行榜</a>
+        <a class="lvmohan_drawer__item" href="ai.html"><span data-lvmohan-icon="robot"></span>AI 音乐助手</a>
+        <a class="lvmohan_drawer__item" href="profile.html"><span data-lvmohan-icon="mine"></span>个人中心</a>
+        <a class="lvmohan_drawer__item" href="about.html"><span data-lvmohan-icon="info"></span>项目说明</a>
+        <a class="lvmohan_drawer__item" href="database.html"><span data-lvmohan-icon="grid"></span>数据库检测</a>
+      </aside>
+    </div>
   </div>
 
-  <script src="js/lvmohan_icon.js"></script>
   <script src="js/lvmohan_request.js"></script>
   <script src="js/lvmohan_ui.js"></script>
+  <script src="js/lvmohan_icon.js"></script>
   <script src="js/lvmohan_player.js"></script>
   <script src="js/lvmohan_index.js"></script>
 </body>
