@@ -107,9 +107,22 @@ async function lvmohan_detail(lvmohan_req, lvmohan_res) {
 }
 
 // 歌单标签聚合
+// 说明：MySQL 默认开启 only_full_group_by，GROUP BY 不能直接引用别名表达式，
+//      因此先把标签拆成行（第 1 个 + 第 2 个），再在子查询外层聚合，避免 1055 错误。
 async function lvmohan_tags(lvmohan_req, lvmohan_res) {
   const [lvmohan_rows] = await lvmohan_pool.query(
-    "SELECT SUBSTRING_INDEX(lvmohan_tags, ',', 1) AS lvmohan_name, COUNT(*) AS lvmohan_count FROM lvmohan_playlist GROUP BY lvmohan_name"
+    `SELECT lvmohan_name, COUNT(*) AS lvmohan_count
+       FROM (
+              SELECT TRIM(SUBSTRING_INDEX(lvmohan_tags, ',', 1)) AS lvmohan_name
+                FROM lvmohan_playlist
+              UNION ALL
+              SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(lvmohan_tags, ',', 2), ',', -1)) AS lvmohan_name
+                FROM lvmohan_playlist
+               WHERE lvmohan_tags LIKE '%,%'
+            ) AS lvmohan_t
+      WHERE lvmohan_name <> ''
+      GROUP BY lvmohan_name
+      ORDER BY lvmohan_count DESC, lvmohan_name ASC`
   );
   lvmohan_ok(lvmohan_res, '获取标签成功', { lvmohan_list: lvmohan_rows });
 }
