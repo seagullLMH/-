@@ -42,6 +42,43 @@ function polyCw(points) {
   return 'M' + pts.map((p) => P(p[0], p[1])).join('L') + 'Z';
 }
 
+/** 多个圆的并集外轮廓：以 (cx,cy) 为极点按角度采样，生成单一闭合轮廓。
+ *  用途：避免「多个圆叠加后绕数为 2，导致镂空只抵消一层」的问题。 */
+function silhouette(circles, cx, cy, steps = 240) {
+  const pts = [];
+  for (let i = 0; i < steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    const ux = Math.cos(a);
+    const uy = Math.sin(a);
+    let best = 0;
+    for (let k = 0; k < circles.length; k++) {
+      const c = circles[k];
+      const dx = c[0] - cx;
+      const dy = c[1] - cy;
+      const b = dx * ux + dy * uy;
+      const cc = dx * dx + dy * dy - c[2] * c[2];
+      const d = b * b - cc;
+      if (d < 0) continue;
+      const t = b + Math.sqrt(d);
+      if (t > best) best = t;
+    }
+    if (best > 0) pts.push([cx + best * ux, cy + best * uy]);
+  }
+  return polyCw(pts);
+}
+
+/** 多边形，强制逆时针（nonzero 下用于挖洞） */
+function polyCCW(points) {
+  let area = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i];
+    const b = points[(i + 1) % points.length];
+    area += a[0] * b[1] - b[0] * a[1];
+  }
+  const pts = area > 0 ? points.slice().reverse() : points;
+  return 'M' + pts.map((p) => P(p[0], p[1])).join('L') + 'Z';
+}
+
 /** 胶囊线段（圆头） */
 function seg(x1, y1, x2, y2, w = W) {
   const r = w / 2;
@@ -57,6 +94,23 @@ function seg(x1, y1, x2, y2, w = W) {
     [x1 - nx, y1 - ny]
   ];
   return disc(x1, y1, r) + disc(x2, y2, r) + polyCw(quad);
+}
+
+/** 胶囊线段的「挖洞」版本：整体反向绕行，nonzero 下形成镂空 */
+function segCut(x1, y1, x2, y2, w = W) {
+  const r = w / 2;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = (-dy / len) * r;
+  const ny = (dx / len) * r;
+  const quad = [
+    [x1 + nx, y1 + ny],
+    [x2 + nx, y2 + ny],
+    [x2 - nx, y2 - ny],
+    [x1 - nx, y1 - ny]
+  ];
+  return disc(x1, y1, r, false) + disc(x2, y2, r, false) + polyCCW(quad);
 }
 
 /** 折线（每段胶囊 + 顶点圆盘，自动圆角） */
@@ -84,9 +138,42 @@ function arcPts(cx, cy, r, a0, a1, steps = 16) {
   return out;
 }
 
-/** 描边圆弧 */
+/**
+ * 描边圆弧（环形带：外弧顺时针 + 内弧逆时针，两端各补一个圆帽）
+ *
+ * 早期版本把弧拆成若干胶囊线段拼接，节点数暴涨（一个眼睛图标 3400 个坐标点、
+ * 18KB 路径），既臃肿又容易让图标平台的解析器报错。这里改为「一条外弧 + 一条
+ * 内弧」的整带路径，形状相同、曲线更顺，节点数下降一个数量级。
+ *
+ * steps 参数仅为兼容旧调用保留，实际不再使用。
+ */
 function arc(cx, cy, r, a0, a1, w = W, steps = 16) {
-  return pl(arcPts(cx, cy, r, a0, a1, steps), w);
+  let end = a1 < a0 ? a1 + 360 : a1;
+  const sweep = end - a0;
+
+  // 接近整圈的弧用单条弧线表达会退化，退回采样拼接
+  if (sweep >= 355) {
+    return pl(arcPts(cx, cy, r, a0, end, steps), w);
+  }
+
+  const ro = r + w / 2;
+  const ri = Math.max(r - w / 2, 0.05);
+  const large = sweep > 180 ? 1 : 0;
+  const rad = (a) => (a * Math.PI) / 180;
+  const pt = (rr2, a) => P(cx + rr2 * Math.cos(rad(a)), cy + rr2 * Math.sin(rad(a)));
+
+  // 外弧顺时针（增大角度）到终点 → 直线切到内圈 → 内弧逆时针回到起点 → 闭合
+  const band =
+    `M${pt(ro, a0)}` +
+    `A${f(ro)},${f(ro)} 0 ${large} 1 ${pt(ro, end)}` +
+    `L${pt(ri, end)}` +
+    `A${f(ri)},${f(ri)} 0 ${large} 0 ${pt(ri, a0)}` +
+    'Z';
+
+  // 两端圆帽，保证线头是圆的（与胶囊线一致）
+  const cap = w / 2;
+  const capAt = (a) => disc(cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a)), cap);
+  return band + capAt(a0) + capAt(end);
 }
 
 /** 圆角矩形（cw=true 顺时针，false 逆时针） */
@@ -192,52 +279,74 @@ ICONS.trash = () =>
 
 /* ---------------- 搜索页快捷入口 ---------------- */
 
-// 歌手
+// 歌手（实心：头 + 肩，肩部中央钥匙孔镂空）
 ICONS.artist = () =>
-  ring(12, 7.6, 3.5, 1.75) + arc(12, 20.4, 7.2, 202, 338, 1.75, 18);
+  disc(12, 7.4, 4.1) +
+  `M${P(4.4, 18.6)}A3.2,3.2 0 0 1 ${P(7.6, 15.4)}H${f(16.4)}` +
+  `A3.2,3.2 0 0 1 ${P(19.6, 18.6)}V${f(22.4)}H${f(4.4)}Z` +
+  disc(12, 18.6, 1.35, false) +
+  polyCCW([[11.45, 19.95], [12.55, 19.95], [12.55, 22.4], [11.45, 22.4]]);
 
-// 曲风（齿轮花）
+// 曲风（实心八瓣花，中心音符镂空）
 ICONS.genre = () => {
-  let d = ring(12, 12, 3.0, 1.55);
+  const circles = [[12, 12, 6.0]];
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4 + Math.PI / 8;
-    d += disc(12 + 5.9 * Math.cos(a), 12 + 5.9 * Math.sin(a), 2.15);
+    circles.push([12 + 5.6 * Math.cos(a), 12 + 5.6 * Math.sin(a), 2.9]);
   }
+  let d = silhouette(circles, 12, 12);
+  // 音符：符头 / 符干 / 符尾，三块互不重叠（重叠会导致绕数抵消、重新填实）
+  d += disc(10.4, 16.2, 1.9, false);
+  d += polyCCW([[12.2, 8.3], [13.55, 8.3], [13.55, 16.0], [12.2, 16.0]]);
+  d += polyCCW([[13.55, 8.3], [15.5, 10.5], [13.55, 11.9]]);
   return d;
 };
 
-// 排行榜（三根柱）
+// 排行榜（1CO 字形：数字 1 + 开口朝右的 C + 圆环 O）
 ICONS.rank = () =>
-  seg(6.1, 15.9, 6.1, 18.9, 3.5) +
-  seg(12, 11.2, 12, 18.9, 3.5) +
-  seg(17.9, 6.4, 17.9, 18.9, 3.5);
+  polyCw([[3.0, 11.5], [6.6, 8.7], [6.6, 19.7], [3.7, 19.7], [3.7, 12.2]]) +
+  arc(10.3, 14.1, 4.3, 50, 310, 2.6, 28) +
+  ring(17.9, 14.1, 4.3, 2.6);
 
-// 识曲（麦克风 + 声波）
+// 识曲（实心话筒 + U 形托架 + 短杆）
 ICONS.recognize = () =>
-  seg(12, 5.6, 12, 10.2, 4.3) +
-  arc(12, 9.7, 5.4, 8, 172, 1.6) +
-  seg(12, 15.1, 12, 18.4, 1.6) +
-  arc(12, 10.2, 7.2, 130, 190, 1.45, 8) +
-  arc(12, 10.2, 7.2, -10, 50, 1.45, 8);
+  rr(8.8, 4.0, 6.4, 10.0, 3.2) +
+  arc(12, 12.9, 5.7, 22, 158, 1.9, 22) +
+  seg(12, 18.6, 12, 21.0, 1.9);
 
-// 听书（摊开的书）
-ICONS.audiobook = () =>
-  loop(
-    [
-      [3.4, 6.4],
-      [12, 8.0],
-      [20.6, 6.4],
-      [20.6, 17.2],
-      [12, 19.2],
-      [3.4, 17.2]
-    ],
-    1.6
-  ) +
-  pl([[12, 8.0], [12, 19.2]], 1.5) +
-  pl([[6.0, 9.4], [9.6, 10.3]], 1.3) +
-  pl([[6.0, 12.4], [9.6, 13.3]], 1.3) +
-  pl([[14.4, 10.3], [18.0, 9.4]], 1.3) +
-  pl([[14.4, 13.3], [18.0, 12.4]], 1.3);
+// 听书（实心书：圆角书壳 + 顶部 V 缺口 + 底部书脊凸起 + 三条书缝）
+ICONS.audiobook = () => {
+  const x = 4.2;
+  const y = 6.8;
+  const w = 15.6;
+  const h = 11.4;
+  const k = 2.4;
+  const r = x + w;
+  const b = y + h;
+  const outline =
+    `M${P(x + k, y)}` +
+    `H${f(10.4)}` +
+    `L${P(12, y + 1.6)}` +
+    `L${P(13.6, y)}` +
+    `H${f(r - k)}` +
+    `A${f(k)},${f(k)} 0 0 1 ${P(r, y + k)}` +
+    `V${f(b - k)}` +
+    `A${f(k)},${f(k)} 0 0 1 ${P(r - k, b)}` +
+    `H${f(13.3)}` +
+    `L${P(12, b + 1.2)}` +
+    `L${P(10.7, b)}` +
+    `H${f(x + k)}` +
+    `A${f(k)},${f(k)} 0 0 1 ${P(x, b - k)}` +
+    `V${f(y + k)}` +
+    `A${f(k)},${f(k)} 0 0 1 ${P(x + k, y)}Z`;
+
+  return (
+    outline +
+    segCut(9.0, 11.2, 9.0, 14.4, 1.7) +
+    segCut(12, 10.6, 12, 16.0, 1.6) +
+    segCut(15.0, 11.2, 15.0, 14.4, 1.7)
+  );
+};
 
 /* ---------------- 我的页 ---------------- */
 
@@ -299,6 +408,7 @@ ICONS.clock = () => ring(12, 12, 8.2, 1.7) + pl([[12, 6.9], [12, 12.2], [15.9, 1
 ICONS.timer = () =>
   ring(12, 13.2, 7.4, 1.7) +
   pl([[12, 9.4], [12, 13.4], [15.2, 15.2]], 1.65) +
+  seg(9.2, 3.0, 14.8, 3.0, 1.6) +
   pl([[9.2, 3.0], [11.2, 4.4]], 1.6) +
   pl([[14.8, 3.0], [12.8, 4.4]], 1.6) +
   pl([[4.6, 7.2], [6.4, 8.9]], 1.6) +
