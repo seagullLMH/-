@@ -24,3 +24,6 @@ iconfont/_build/out/
 iconfont/batches/
 iconfont/upload/
 iconfont/iconfont_download/
+
+# Office 打开文件时生成的锁文件（~$xxx.docx）
+~$*
